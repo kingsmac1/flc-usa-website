@@ -6,7 +6,6 @@ import { useGivingCategories } from "@/lib/givingCategories";
 import { cn } from "@/lib/utils";
 import { PillButton } from "./ui";
 
-const AMOUNTS = ["25", "50", "100", "250"];
 export const FREQUENCIES = ["One-time", "Weekly", "Monthly"] as const;
 
 export type GiftIntent = {
@@ -23,7 +22,7 @@ export type GiftIntent = {
 export function GiveWidget({ compact = false }: { compact?: boolean }) {
   const submit = useServerFn(startGiving);
   const [frequency, setFrequency] = useState<GiftIntent["frequency"]>("One-time");
-  const [amount, setAmount] = useState("50");
+  const [amount, setAmount] = useState("");
   const categories = useGivingCategories();
   const [chosenFund, setChosenFund] = useState("");
   // Falls back to the first category until one is picked (or if the picked
@@ -90,27 +89,25 @@ export function GiveWidget({ compact = false }: { compact?: boolean }) {
         </div>
       </fieldset>
 
-      <fieldset className={compact ? "mt-5" : "mt-7"}>
-        <legend className="text-sm font-semibold">Amount (USD)</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {AMOUNTS.map((a) => (
-            <button key={a} type="button" aria-pressed={amount === a} onClick={() => setAmount(a)} className={chip(amount === a, true)}>
-              ${a}
-            </button>
-          ))}
-        </div>
-        <label className="mt-4 block text-sm font-semibold">
-          Other amount
+      <label className={cn("block text-sm font-semibold", compact ? "mt-5" : "mt-7")}>
+        Amount (USD)
+        <span className="relative mt-2 block">
+          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-display text-lg font-bold text-muted-foreground">
+            $
+          </span>
           <input
+            required
             type="number"
+            inputMode="decimal"
             min="1"
-            step="1"
+            step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-border bg-secondary px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"
+            placeholder="Enter amount"
+            className="w-full rounded-2xl border border-border bg-secondary py-3.5 pl-9 pr-4 font-display text-lg font-bold placeholder:font-sans placeholder:text-sm placeholder:font-normal focus-visible:outline-2 focus-visible:outline-accent"
           />
-        </label>
-      </fieldset>
+        </span>
+      </label>
 
       <label className={cn("block text-sm font-semibold", compact ? "mt-5" : "mt-7")}>
         Give towards

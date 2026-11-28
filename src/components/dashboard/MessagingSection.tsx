@@ -1,7 +1,9 @@
-import { Ban, CalendarClock, Loader2, Send, ShieldCheck } from "lucide-react";
+import { Ban, CalendarClock, LayoutTemplate, Loader2, Send, ShieldCheck, Type } from "lucide-react";
 import { PillButton } from "@/components/site/ui";
 import { Badge, ConfirmButton, EmptyState } from "./Primitives";
 import { RichTextEditor } from "./RichTextEditor";
+import { EmailBuilder } from "./EmailBuilder";
+import type { EmailBlock } from "@/lib/email-blocks";
 import { ErrorBanner, LoadingRow, TableShell, Td, Th } from "./Table";
 import { formatDate, formatDateTime } from "./shared";
 import type { EmailCampaignRow } from "./types";
@@ -46,6 +48,10 @@ type Props = {
   setBody: (v: string) => void;
   bodyMode: "visual" | "html";
   setBodyMode: (v: "visual" | "html") => void;
+  composeMode: "simple" | "builder";
+  setComposeMode: (v: "simple" | "builder") => void;
+  blocks: EmailBlock[];
+  setBlocks: (v: EmailBlock[]) => void;
   serviceDate: string;
   setServiceDate: (v: string) => void;
   audience: EmailCampaignRow["audience"];
@@ -72,6 +78,7 @@ export function MessagingSection(props: Props) {
   const {
     rows, isLoading, isError, error,
     subject, setSubject, body, setBody, bodyMode, setBodyMode,
+    composeMode, setComposeMode, blocks, setBlocks,
     serviceDate, setServiceDate,
     audience, setAudience,
     recipientEmailsText, setRecipientEmailsText,
@@ -99,8 +106,36 @@ export function MessagingSection(props: Props) {
             />
           </label>
           <div className="sm:col-span-2">
-            <p className="block text-sm font-semibold">Message</p>
-            <RichTextEditor mode={bodyMode} onModeChange={setBodyMode} value={body} onChange={setBody} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="block text-sm font-semibold">Message</p>
+              <div className="inline-flex rounded-full border border-border bg-card p-0.5 text-xs font-semibold" role="group" aria-label="How to write this email">
+                {([
+                  ["simple", "Simple", Type],
+                  ["builder", "Email builder", LayoutTemplate],
+                ] as const).map(([value, label, Icon]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={composeMode === value}
+                    onClick={() => setComposeMode(value)}
+                    className={
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors " +
+                      (composeMode === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")
+                    }
+                  >
+                    <Icon className="size-3.5" aria-hidden="true" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {composeMode === "simple" ? (
+              <RichTextEditor mode={bodyMode} onModeChange={setBodyMode} value={body} onChange={setBody} />
+            ) : (
+              <div className="mt-2 rounded-2xl border border-border bg-card p-3 sm:p-4">
+                <EmailBuilder blocks={blocks} onChange={setBlocks} subject={subject} />
+              </div>
+            )}
           </div>
           <label className="block text-sm font-semibold">
             Service date

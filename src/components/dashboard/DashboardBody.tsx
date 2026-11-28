@@ -38,6 +38,8 @@ import { EMPTY_MEMBER_FORM, type MemberFormValues } from "./MemberForm";
 import { GivingCategoriesSection } from "./GivingCategoriesSection";
 import { JoinRequestsSection } from "./JoinRequestsSection";
 import { SiteContentSection } from "./SiteContentSection";
+import { blocksToHtml, defaultBlocks, type EmailBlock } from "@/lib/email-blocks";
+import { useSiteInfo } from "@/lib/siteInfo";
 import { EMPTY_BOOK_FORM, type BookFormValues } from "./BooksSection";
 import { EMPTY_EVENT_FORM, type EventFormValues } from "./EventsSection";
 import {
@@ -129,6 +131,10 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
   const [msgSubject, setMsgSubject] = useState("");
   const [msgBody, setMsgBody] = useState("");
   const [msgBodyMode, setMsgBodyMode] = useState<"visual" | "html">("visual");
+  // "simple" = the rich text editor; "builder" = the block email builder.
+  const [msgComposeMode, setMsgComposeMode] = useState<"simple" | "builder">("simple");
+  const [msgBlocks, setMsgBlocks] = useState<EmailBlock[]>(defaultBlocks);
+  const site = useSiteInfo();
   const [msgServiceDate, setMsgServiceDate] = useState(todayIso());
   const [msgAudience, setMsgAudience] = useState<EmailCampaignRow["audience"]>("all");
   const [msgRecipientEmailsText, setMsgRecipientEmailsText] = useState("");
@@ -721,8 +727,14 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       setMsgError("Subject is required.");
       return;
     }
-    if (!msgBody.replace(/<[^>]+>/g, "").trim()) {
-      setMsgError("Message body is required.");
+    // Builder emails are rendered to HTML and sent the same way as HTML-mode messages.
+    const outgoingBody =
+      msgComposeMode === "builder"
+        ? blocksToHtml(msgBlocks, site.socials.map((s) => ({ label: s.label, href: s.href })))
+        : msgBody;
+    const outgoingMode = msgComposeMode === "builder" ? "html" : msgBodyMode;
+    if (!outgoingBody.replace(/<[^>]+>/g, "").trim() && !/<img\b/i.test(outgoingBody)) {
+      setMsgError(msgComposeMode === "builder" ? "Add at least one block with content." : "Message body is required.");
       return;
     }
     if (msgSendMode === "schedule" && !msgScheduledFor) {
@@ -772,8 +784,8 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       .from("email_campaigns")
       .insert({
         subject: msgSubject.trim(),
-        body: msgBody.trim(),
-        mode: msgBodyMode,
+        body: outgoingBody.trim(),
+        mode: outgoingMode,
         service_date: msgServiceDate,
         audience: msgAudience,
         recipient_emails: recipientEmails,
@@ -830,6 +842,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
     setMsgSubject("");
     setMsgBody("");
     setMsgBodyMode("visual");
+    setMsgBlocks(defaultBlocks());
     setMsgServiceDate(todayIso());
     setMsgAudience("all");
     setMsgRecipientEmailsText("");
@@ -1626,6 +1639,10 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
             setBody={setMsgBody}
             bodyMode={msgBodyMode}
             setBodyMode={setMsgBodyMode}
+            composeMode={msgComposeMode}
+            setComposeMode={setMsgComposeMode}
+            blocks={msgBlocks}
+            setBlocks={setMsgBlocks}
             serviceDate={msgServiceDate}
             setServiceDate={setMsgServiceDate}
             audience={msgAudience}

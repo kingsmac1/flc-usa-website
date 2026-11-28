@@ -342,8 +342,8 @@ export const CONTENT_PAGES: ContentPage[] = [
       {
         title: "The prayer",
         fields: [
-          f("salvation.prayer.title", "Heading", "text", "Say this prayer out loud"),
-          f("salvation.prayer.text", "Prayer", "paragraphs", "Lord Jesus, I come to You today just as I am. I believe You are the Son of God, that You died for my sins and that God raised You from the dead. I confess my sins and I turn away from them. Forgive me and wash me clean by Your blood.\n\nI receive You today as my Lord and my Saviour. Come into my heart, fill me with Your Holy Spirit and teach me to live for You. From this day forward, I belong to You. Thank You for saving me. In Jesus' name, amen."),
+          f("salvation.prayer.title", "Heading", "text", "Prayer of salvation"),
+          f("salvation.prayer.text", "Prayer", "paragraphs", "O Lord God, I believe with all my heart in Jesus Christ, the Son of the living God. I believe He died for me, You raised Him from the dead, and He is alive today. I confess with my mouth that Jesus Christ is LORD. From this moment, I accept JESUS CHRIST into my heart as my personal LORD and SAVIOR. I declare that I am saved. LORD, take full control of my life, fill me with The HOLY SPIRIT, and help me to serve You, live for You, and glorify You now and forever. Amen!", "From the Prayer of Salvation page of the Awake Daily Devotional."),
           f("salvation.after", "What happens next", "paragraphs", "If you prayed that prayer sincerely, the Bible says you are now a child of God (John 1:12) and a new creation in Christ (2 Corinthians 5:17). Heaven is celebrating over you today.\n\nYour next steps: begin reading the Bible daily, talk to God in prayer, and join a Bible-believing church family. We would love to be that family for you."),
         ],
       },
