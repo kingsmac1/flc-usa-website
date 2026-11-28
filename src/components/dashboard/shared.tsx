@@ -5,16 +5,10 @@
  */
 import { FileText, Search } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { MINISTRY_UNITS } from "@/data/ministries";
 
 export const MINISTRY_OPTIONS: { value: string; label: string }[] = [
-  { value: "ushers", label: "Ushering" },
-  { value: "choir", label: "Choir / Worship" },
-  { value: "media", label: "Media / Tech" },
-  { value: "children", label: "Children's Ministry" },
-  { value: "youth", label: "Youth" },
-  { value: "outreach", label: "Outreach" },
-  { value: "prayer_team", label: "Prayer Team" },
-  { value: "hospitality", label: "Hospitality" },
+  ...MINISTRY_UNITS.filter((u) => u.value !== "other"),
   { value: "none_yet", label: "None yet — exploring" },
 ];
 
@@ -39,15 +33,18 @@ export const DASHBOARD_SECTIONS = [
   "attendance",
   "reports",
   "offerings",
+  "giving-categories",
   "messaging",
   "email-templates",
   "owner-email",
   "checkin-location",
   "contact",
   "prayer",
+  "join-requests",
   "event-interest",
   "salvation",
   "newsletter",
+  "site-content",
   "books",
   "events",
   "teachings",
@@ -80,6 +77,9 @@ export const QUERY_KEYS = {
   cmsEvents: ["dashboard-cms-events"] as const,
   cmsTeachings: ["dashboard-cms-teachings"] as const,
   cmsBlogPosts: ["dashboard-cms-blog-posts"] as const,
+  givingCategories: ["dashboard-giving-categories"] as const,
+  joinRequests: ["dashboard-join-requests"] as const,
+  siteContent: ["dashboard-site-content"] as const,
 };
 
 export function nowIso() {

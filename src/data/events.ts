@@ -96,8 +96,8 @@ function nextSundayAt(hour: number) {
  * full list of events (fetched by the caller's route loader).
  *
  * Looks at all future events and picks the closest one — but only up to
- * the next Sunday Celebration Service. If no event falls before the next
- * Sunday, it falls back to the normal Sunday Celebration Service at 10:00 AM.
+ * the next Sunday Service. If no event falls before the next
+ * Sunday, it falls back to the normal Sunday Service at 10:00 AM.
  */
 export function nextUpcomingService(events: ChurchEvent[]): { target: Date; title: string; type: string } {
   const nextServiceDate = nextSundayAt(10);
@@ -119,7 +119,7 @@ export function nextUpcomingService(events: ChurchEvent[]): { target: Date; titl
 
   return {
     target: nextServiceDate,
-    title: "Sunday Celebration Service",
+    title: "Sunday Service",
     type: "Weekly Service",
   };
 }

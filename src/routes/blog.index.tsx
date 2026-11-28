@@ -3,6 +3,7 @@ import { Section, SectionHeading } from "@/components/site/ui";
 import { getPosts } from "@/data/blog";
 import { Reveal } from "@/components/site/motion";
 import { CtaBand } from "@/components/site/CtaBand";
+import { useContent } from "@/lib/content";
 
 const title = "Blog | Fountain of Life Church USA";
 const description =
@@ -28,15 +29,16 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function BlogIndex() {
+  const t = useContent();
   const { posts } = Route.useLoaderData();
   return (
     <>
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Blog"
-          title="Words for the journey"
-          intro="Encouragement, teaching and news from the house."
+          eyebrow={t("blog.hero.eyebrow")}
+          title={t("blog.hero.title")}
+          intro={t("blog.hero.intro")}
         />
       </Section>
 

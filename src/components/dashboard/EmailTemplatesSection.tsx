@@ -23,8 +23,8 @@ const TEMPLATE_META: Record<EmailTemplateKey, { label: string; hint: string; pla
     placeholders: ["{{name}}"],
   },
   event_interest_confirmation: {
-    label: "Event interest",
-    hint: "Sent after registering interest in an event.",
+    label: "Program interest",
+    hint: "Sent after registering interest in a program.",
     placeholders: ["{{name}}", "{{event}}"],
   },
   membership_confirmation: {

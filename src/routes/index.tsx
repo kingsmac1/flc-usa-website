@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, CalendarDays, Library, MapPin, Play, Radio, ShoppingBag, Sunrise } from "lucide-react";
 import { EventCountdown, ServiceCountdownCard } from "@/components/site/EventCountdown";
 import { Card, Eyebrow, PillLink, Section, SectionHeading } from "@/components/site/ui";
-import { LEAD_PASTORS, WELCOME } from "@/data/pastors";
-import { PLACEHOLDER, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
+import { Accented, lines, paragraphs, useContent } from "@/lib/content";
+import { useLeaders, useSiteInfo } from "@/lib/siteInfo";
+import { SocialFollow } from "@/components/site/SocialFollow";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Parallax, Reveal, HeroReveal } from "@/components/site/motion";
 import { getEvents, formatEventDate, nextUpcomingService, eventEndsAt } from "@/data/events";
@@ -51,46 +53,26 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+/** The four "What we offer" cards; their titles and text come from the CMS (home.offer.N.*). */
 const offerings = [
-  {
-    icon: Radio,
-    title: "Livestream Services",
-    body: "Join every Sunday and midweek gathering live from anywhere in the world.",
-    to: "/livestream" as const,
-    tone: "light" as const,
-  },
-  {
-    icon: Sunrise,
-    title: "Daily Devotional",
-    body: "A fresh word, prayer and declaration for every day of the year.",
-    to: "/devotional" as const,
-    tone: "accent" as const,
-  },
-  {
-    icon: Library,
-    title: "Teachings Library",
-    body: "Series, audio and articles that ground your faith in the Word.",
-    to: "/teachings" as const,
-    tone: "deep" as const,
-  },
-  {
-    icon: ShoppingBag,
-    title: "Book Store",
-    body: "Books and study resources from our pastors and guest ministers.",
-    to: "/books" as const,
-    tone: "light" as const,
-  },
+  { n: 1, icon: Radio, to: "/livestream" as const, tone: "light" as const },
+  { n: 2, icon: Sunrise, to: "/devotional" as const, tone: "accent" as const },
+  { n: 3, icon: Library, to: "/teachings" as const, tone: "deep" as const },
+  { n: 4, icon: ShoppingBag, to: "/books" as const, tone: "light" as const },
 ];
 
 function HomePage() {
   const { events } = Route.useLoaderData();
   const nextService = nextUpcomingService(events);
+  const t = useContent();
+  const site = useSiteInfo();
+  const leaders = useLeaders();
   return (
     <>
       <section className="sticky top-0 z-0 flex h-[100dvh] min-h-[640px] items-center overflow-hidden bg-deep text-deep-foreground">
         <Parallax strength={40} className="absolute inset-0 -z-10">
           <img
-            src={PLACEHOLDER.worship}
+            src={t("home.hero.image")}
             alt="Worshippers with hands raised during a church service"
             className="size-full object-cover opacity-15"
           />
@@ -98,22 +80,20 @@ function HomePage() {
         <div className="container-flc grid w-full gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div>
             <HeroReveal
-              eyebrow={<Eyebrow tone="light">Indianapolis · Sundays 10:00 AM</Eyebrow>}
+              eyebrow={<Eyebrow tone="light">{site.serviceTimes}</Eyebrow>}
               heading={
                 <h1 className="font-display text-4xl leading-[1.05] font-black sm:text-6xl">
-                  Discover Your <span className="text-accent">Purpose</span>, Inheritance & Destiny in
-                  Christ
+                  <Accented text={t("home.hero.title")} />
                 </h1>
               }
               body={
                 <>
                   <p className="mt-5 max-w-xl text-base text-deep-foreground/80">
-                    We welcome you with great joy to Fountain of Life Church USA — a family sharing the
-                    good news of Jesus Christ with all who will listen.
+                    {t("home.hero.intro")}
                   </p>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <PillLink to="/contact" variant="accent">
-                      Plan a Visit
+                      {t("home.hero.primary")}
                     </PillLink>
                     <Link
                       to="/livestream"
@@ -122,7 +102,7 @@ function HomePage() {
                       <span className="grid size-11 place-items-center rounded-full border border-deep-foreground/30">
                         <Play className="size-4" aria-hidden="true" />
                       </span>
-                      Watch Live
+                      {t("home.hero.secondary")}
                     </Link>
                   </div>
                 </>
@@ -149,25 +129,25 @@ function HomePage() {
           <Reveal>
             <Parallax strength={30}>
               <img
-                src={WELCOME.image}
-                alt={WELCOME.imageAlt}
+                src={t("home.welcome.image")}
+                alt={`${t("home.welcome.signature")}, ${t("home.welcome.role")}`}
                 className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] object-cover object-top md:max-w-[62%] lg:max-w-none"
               />
             </Parallax>
           </Reveal>
           <Reveal delay={0.1}>
           <div>
-            <Eyebrow>{WELCOME.eyebrow}</Eyebrow>
+            <Eyebrow>{t("home.welcome.eyebrow")}</Eyebrow>
             <h2 className="mt-5 font-display text-3xl font-black leading-tight sm:text-4xl">
-              {WELCOME.heading}
+              {t("home.welcome.title")}
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
-              {WELCOME.paragraphs.map((p) => (
+              {paragraphs(t("home.welcome.body")).map((p) => (
                 <p key={p.slice(0, 32)}>{p}</p>
               ))}
             </div>
-            <p className="mt-6 font-display text-lg font-bold">{WELCOME.signature}</p>
-            <p className="text-sm text-muted-foreground">{WELCOME.role}</p>
+            <p className="mt-6 font-display text-lg font-bold">{t("home.welcome.signature")}</p>
+            <p className="text-sm text-muted-foreground">{t("home.welcome.role")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <PillLink to="/about">Meet our pastors</PillLink>
               <PillLink to="/contact" variant="outline">
@@ -182,16 +162,16 @@ function HomePage() {
       <Section tone="white">
         <Reveal>
           <SectionHeading
-            eyebrow="What we offer"
-            title="Everything you need to grow, all in one place"
-            intro="Whether you gather with us in Indianapolis or online, these are the doors into the life of the church."
+            eyebrow={t("home.offer.eyebrow")}
+            title={t("home.offer.title")}
+            intro={t("home.offer.intro")}
           />
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {offerings.map((o, i) => {
             const Icon = o.icon;
             return (
-              <Reveal key={o.title} delay={i * 0.08}>
+              <Reveal key={o.n} delay={i * 0.08}>
                 <li>
                   <div
                     className={[
@@ -204,8 +184,8 @@ function HomePage() {
                       .join(" ")}
                   >
                     <Icon className="size-8" aria-hidden="true" />
-                    <h3 className="mt-6 font-display text-lg font-bold">{o.title}</h3>
-                    <p className="mt-2 text-sm opacity-80">{o.body}</p>
+                    <h3 className="mt-6 font-display text-lg font-bold">{t(`home.offer.${o.n}.title`)}</h3>
+                    <p className="mt-2 text-sm opacity-80">{t(`home.offer.${o.n}.body`)}</p>
                     <Link
                       to={o.to}
                       className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-current/30 px-4 text-sm font-semibold"
@@ -223,9 +203,9 @@ function HomePage() {
       <Section tone="cream">
         <Reveal>
           <SectionHeading
-            eyebrow="Upcoming events"
-            title="What is coming up at the house"
-            intro="Conferences, prayer nights and gatherings we'd love to see you at."
+            eyebrow={t("home.programs.eyebrow")}
+            title={t("home.programs.title")}
+            intro={t("home.programs.intro")}
           />
         </Reveal>
         {(() => {
@@ -240,16 +220,16 @@ function HomePage() {
             return (
               <div className="mt-10 rounded-3xl border border-border bg-card p-10 text-center">
                 <p className="text-sm text-muted-foreground">
-                  There are no upcoming events on the calendar right now — check back soon, or take a
+                  There are no upcoming programs on the calendar right now — check back soon, or take a
                   look at what we've hosted before.
                 </p>
                 {hasPast && (
                   <Link
-                    to="/events"
-                    hash="past-events"
+                    to="/programs"
+                    hash="past-programs"
                     className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4"
                   >
-                    View past events
+                    View past programs
                   </Link>
                 )}
               </div>
@@ -261,7 +241,7 @@ function HomePage() {
               {upcoming.map((event, i) => (
                 <Reveal key={event.slug} delay={i * 0.08}>
                   <li className="overflow-hidden rounded-3xl border border-border bg-card">
-                    <Link to="/events/$slug" params={{ slug: event.slug }} className="block">
+                    <Link to="/programs/$slug" params={{ slug: event.slug }} className="block">
                       <img
                         src={event.flyer}
                         alt={`${event.title} flyer`}
@@ -283,7 +263,7 @@ function HomePage() {
                         </p>
                         <p className="mt-3 text-sm text-muted-foreground">{event.summary}</p>
                         <span className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">
-                          View event
+                          View program
                         </span>
                       </div>
                     </Link>
@@ -295,8 +275,8 @@ function HomePage() {
         })()}
         <Reveal delay={0.15}>
           <div className="mt-8 text-center">
-            <PillLink to="/events" variant="outline">
-              View all events
+            <PillLink to="/programs" variant="outline">
+              View all programs
             </PillLink>
           </div>
         </Reveal>
@@ -307,13 +287,13 @@ function HomePage() {
       <Section tone="white">
         <Reveal>
           <SectionHeading
-            eyebrow="Our Lead Pastors"
-            title="A word about our Lead Pastors"
-            intro="Apostle Chuks and Evang. Josephine Akuma carry a heart to see every believer walk in purpose."
+            eyebrow={t("home.pastors.eyebrow")}
+            title={t("home.pastors.title")}
+            intro={t("home.pastors.intro")}
           />
         </Reveal>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {LEAD_PASTORS.map((l, i) => (
+          {leaders.map((l, i) => (
             <Reveal key={l.name} delay={i * 0.1}>
               <Card className="flex flex-col gap-6 sm:flex-row">
                 <img
@@ -337,11 +317,10 @@ function HomePage() {
         <div className="container-flc grid gap-6 md:grid-cols-[1.4fr_auto] md:items-center">
           <div>
             <h2 className="font-display text-3xl font-black sm:text-4xl">
-              There is a place for you this Sunday
+              {t("home.sunday.title")}
             </h2>
             <p className="mt-2 max-w-xl text-sm">
-              Plan your visit to {SITE.address}, or partner with the work of the ministry through
-              your giving.
+              {t("home.sunday.body")} {site.address}, {t("home.sunday.body2")}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -358,20 +337,19 @@ function HomePage() {
       <Section tone="cream">
         <div className="grid gap-6 rounded-[2rem] border border-border bg-card p-8 md:grid-cols-2 md:items-center">
           <div>
-            <Eyebrow>Free monthly devotional</Eyebrow>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">Every month you will receive</h2>
+            <Eyebrow>{t("home.devo.eyebrow")}</Eyebrow>
+            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">{t("home.devo.title")}</h2>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              <li>A daily, uplifting devotional to meditate on and personalise.</li>
-              <li>Inspiring Bible quotations to deepen the day's message.</li>
-              <li>Prayers and declarations to boldly speak over your life.</li>
-              <li>A Bible reading plan to guide you through the Bible in one year.</li>
+              {lines(t("home.devo.points")).map((point) => (
+                <li key={point}>{point}</li>
+              ))}
             </ul>
             <PillLink to="/devotional" className="mt-6">
-              <BookOpen className="size-4" aria-hidden="true" /> Read today's devotional
+              <BookOpen className="size-4" aria-hidden="true" /> {t("home.devo.button")}
             </PillLink>
           </div>
           <img
-            src={PLACEHOLDER.bible}
+            src={t("home.devo.image")}
             alt="An open Bible on a wooden table"
             loading="lazy"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
@@ -379,7 +357,13 @@ function HomePage() {
         </div>
       </Section>
 
-       <CtaBand items={["salvation", "prayer"]} tone="white" />
+      <Section tone="white">
+        <Reveal>
+          <SocialFollow />
+        </Reveal>
+      </Section>
+
+      <CtaBand items={["salvation", "prayer"]} tone="cream" />
     </>
   );
 }

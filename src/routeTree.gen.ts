@@ -27,6 +27,8 @@ import { Route as DevotionalIndexRouteImport } from './routes/devotional.index'
 import { Route as DevotionalDateRouteImport } from './routes/devotional.$date'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
+import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
+import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as TeachingsIndexRouteImport } from './routes/teachings.index'
 import { Route as TeachingsSeriesRouteImport } from './routes/teachings.$series'
 
@@ -120,6 +122,16 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
+  id: '/programs/',
+  path: '/programs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
+  id: '/programs/$slug',
+  path: '/programs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeachingsIndexRoute = TeachingsIndexRouteImport.update({
   id: '/teachings/',
   path: '/teachings/',
@@ -147,10 +159,12 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/devotional/$date': typeof DevotionalDateRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
   '/teachings/$series': typeof TeachingsSeriesRoute
   '/blog/': typeof BlogIndexRoute
   '/devotional/': typeof DevotionalIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/programs/': typeof ProgramsIndexRoute
   '/teachings/': typeof TeachingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -169,10 +183,12 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/devotional/$date': typeof DevotionalDateRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
   '/teachings/$series': typeof TeachingsSeriesRoute
   '/blog': typeof BlogIndexRoute
   '/devotional': typeof DevotionalIndexRoute
   '/events': typeof EventsIndexRoute
+  '/programs': typeof ProgramsIndexRoute
   '/teachings': typeof TeachingsIndexRoute
 }
 export interface FileRoutesById {
@@ -192,10 +208,12 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/devotional/$date': typeof DevotionalDateRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
   '/teachings/$series': typeof TeachingsSeriesRoute
   '/blog/': typeof BlogIndexRoute
   '/devotional/': typeof DevotionalIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/programs/': typeof ProgramsIndexRoute
   '/teachings/': typeof TeachingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -216,10 +234,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/devotional/$date'
     | '/events/$slug'
+    | '/programs/$slug'
     | '/teachings/$series'
     | '/blog/'
     | '/devotional/'
     | '/events/'
+    | '/programs/'
     | '/teachings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -238,10 +258,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/devotional/$date'
     | '/events/$slug'
+    | '/programs/$slug'
     | '/teachings/$series'
     | '/blog'
     | '/devotional'
     | '/events'
+    | '/programs'
     | '/teachings'
   id:
     | '__root__'
@@ -260,10 +282,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/devotional/$date'
     | '/events/$slug'
+    | '/programs/$slug'
     | '/teachings/$series'
     | '/blog/'
     | '/devotional/'
     | '/events/'
+    | '/programs/'
     | '/teachings/'
   fileRoutesById: FileRoutesById
 }
@@ -283,10 +307,12 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   DevotionalDateRoute: typeof DevotionalDateRoute
   EventsSlugRoute: typeof EventsSlugRoute
+  ProgramsSlugRoute: typeof ProgramsSlugRoute
   TeachingsSeriesRoute: typeof TeachingsSeriesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DevotionalIndexRoute: typeof DevotionalIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  ProgramsIndexRoute: typeof ProgramsIndexRoute
   TeachingsIndexRoute: typeof TeachingsIndexRoute
 }
 
@@ -418,6 +444,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programs/': {
+      id: '/programs/'
+      path: '/programs'
+      fullPath: '/programs/'
+      preLoaderRoute: typeof ProgramsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programs/$slug': {
+      id: '/programs/$slug'
+      path: '/programs/$slug'
+      fullPath: '/programs/$slug'
+      preLoaderRoute: typeof ProgramsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/teachings/': {
       id: '/teachings/'
       path: '/teachings'
@@ -451,10 +491,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   DevotionalDateRoute: DevotionalDateRoute,
   EventsSlugRoute: EventsSlugRoute,
+  ProgramsSlugRoute: ProgramsSlugRoute,
   TeachingsSeriesRoute: TeachingsSeriesRoute,
   BlogIndexRoute: BlogIndexRoute,
   DevotionalIndexRoute: DevotionalIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  ProgramsIndexRoute: ProgramsIndexRoute,
   TeachingsIndexRoute: TeachingsIndexRoute,
 }
 export const routeTree = rootRouteImport

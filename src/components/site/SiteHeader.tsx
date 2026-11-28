@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import logo from "@/assets/images/flcusa-logo.png";
 import { useAuth } from "@/lib/auth";
 import { MOBILE_NAV_LINKS, NAV_LINKS, SITE } from "@/data/site";
+import { telHref, useSiteInfo } from "@/lib/siteInfo";
 import { PillLink } from "./ui";
 
 export function SiteHeader() {
+  const site = useSiteInfo();
   const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -37,17 +39,17 @@ export function SiteHeader() {
       <div className="hidden bg-deep text-deep-foreground md:block">
         <div className="container-flc flex items-center justify-between gap-4 py-2 text-xs">
           <div className="flex items-center gap-5">
-            <a className="inline-flex items-center gap-2 hover:text-accent" href={`tel:${SITE.phone}`}>
+            <a className="inline-flex items-center gap-2 hover:text-accent" href={telHref(site.phone)}>
               <Phone className="size-3.5" aria-hidden="true" />
-              {SITE.phone}
+              {site.phone}
             </a>
-            <a className="inline-flex items-center gap-2 hover:text-accent" href={`mailto:${SITE.email}`}>
+            <a className="inline-flex items-center gap-2 hover:text-accent" href={`mailto:${site.email}`}>
               <Mail className="size-3.5" aria-hidden="true" />
-              {SITE.email}
+              {site.email}
             </a>
           </div>
           <ul className="flex items-center gap-4">
-            {SITE.socials.map((s) => (
+            {site.socials.map((s) => (
               <li key={s.label}>
                 <a className="hover:text-accent" href={s.href} target="_blank" rel="noreferrer">
                   {s.label}
@@ -207,8 +209,8 @@ export function SiteHeader() {
               </PillLink>
             </div>
             <div className="mt-5 flex flex-wrap gap-4 text-sm text-deep-foreground/75">
-              <a className="hover:text-accent" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
-              <a className="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a className="hover:text-accent" href={telHref(site.phone)}>{site.phone}</a>
+              <a className="hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Card, Section, SectionHeading } from "@/components/site/ui";
-import { LEAD_PASTORS } from "@/data/pastors";
+import { useContent } from "@/lib/content";
+import { useLeaders } from "@/lib/siteInfo";
 import { Reveal } from "@/components/site/motion";
 import { CtaBand } from "@/components/site/CtaBand";
 
@@ -25,34 +26,18 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const beliefs = [
-  {
-    title: "The Word of God",
-    body: "The Bible is the inspired Word of God, the infallible rule of faith and conduct (2 Timothy 3:15-16).",
-  },
-  {
-    title: "God Revealed Himself",
-    body: "The one true God has revealed Himself as Father, Son and Holy Ghost (Deuteronomy 6:4; Matthew 28:19).",
-  },
-  {
-    title: "Salvation by Grace",
-    body: "The grace of God which brings salvation has appeared to all men through faith in Jesus Christ (Titus 2:11).",
-  },
-  {
-    title: "Water Baptism",
-    body: "Baptism by burial with Christ is observed by all who have repented and believed (Romans 6:4).",
-  },
-];
 
 function AboutPage() {
+  const t = useContent();
+  const leaders = useLeaders();
   return (
     <>
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="About FLC USA"
-          title="A house built on purpose, prayer and the Word"
-          intro="We are here to share the good news of Jesus Christ with all who will listen, and to guide men and women into their God-given destiny."
+          eyebrow={t("about.hero.eyebrow")}
+          title={t("about.hero.title")}
+          intro={t("about.hero.intro")}
           animated
         />
       </Section>
@@ -61,21 +46,14 @@ function AboutPage() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Reveal>
             <Card>
-              <h2 className="font-display text-2xl font-bold">Our Mission</h2>
-              <p className="mt-3 text-sm text-muted-foreground">
-                To guide men and women to discover their purpose, inheritance and fulfil their
-                God-given destiny in Christ through sound teaching, fervent prayer and genuine
-                community.
-              </p>
+              <h2 className="font-display text-2xl font-bold">{t("about.mission.title")}</h2>
+              <p className="mt-3 text-sm text-muted-foreground">{t("about.mission.body")}</p>
             </Card>
           </Reveal>
           <Reveal delay={0.1}>
             <Card>
-              <h2 className="font-display text-2xl font-bold">Our Vision</h2>
-              <p className="mt-3 text-sm text-muted-foreground">
-                A church without walls — reaching Indianapolis and the nations with the message of
-                life, raising believers who are strong in faith and fruitful in service.
-              </p>
+              <h2 className="font-display text-2xl font-bold">{t("about.vision.title")}</h2>
+              <p className="mt-3 text-sm text-muted-foreground">{t("about.vision.body")}</p>
             </Card>
           </Reveal>
         </div>
@@ -83,17 +61,17 @@ function AboutPage() {
 
       <Section tone="white">
         <SectionHeading
-          eyebrow="What we believe"
-          title="The truths that anchor this house"
-          intro="A summary of our statement of faith. Full doctrinal notes will be published here."
+          eyebrow={t("about.beliefs.eyebrow")}
+          title={t("about.beliefs.title")}
+          intro={t("about.beliefs.intro")}
         />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-          {beliefs.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.08}>
+          {[1, 2, 3, 4].map((n, i) => (
+            <Reveal key={n} delay={i * 0.08}>
               <li>
                 <Card className="h-full">
-                  <h3 className="font-display text-lg font-bold">{b.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{b.body}</p>
+                  <h3 className="font-display text-lg font-bold">{t(`about.belief.${n}.title`)}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{t(`about.belief.${n}.body`)}</p>
                 </Card>
               </li>
             </Reveal>
@@ -103,12 +81,12 @@ function AboutPage() {
 
       <Section tone="cream">
         <SectionHeading
-          eyebrow="Leadership"
-          title="Meet our lead pastors"
-          intro="Fountain of Life Church USA is led by Apostle Chuks and his wife, Evang. Josephine Akuma."
+          eyebrow={t("about.leaders.eyebrow")}
+          title={t("about.leaders.title")}
+          intro={t("about.leaders.intro")}
         />
         <ul className="mt-10 grid gap-8 lg:grid-cols-2">
-          {LEAD_PASTORS.map((l, i) => (
+          {leaders.map((l, i) => (
             <Reveal key={l.name} delay={i * 0.1}>
               <li className="overflow-hidden rounded-[2rem] border border-border bg-card">
                 <img

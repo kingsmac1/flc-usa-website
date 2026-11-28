@@ -89,7 +89,7 @@ export function EventsSection({
         {formMode ? null : (
           <PillButton type="button" onClick={onOpenAdd} className="ml-auto">
             <CalendarPlus className="size-4" aria-hidden="true" />
-            Add event
+            Add program
           </PillButton>
         )}
       </div>
@@ -97,7 +97,7 @@ export function EventsSection({
       {formMode ? (
         <form onSubmit={onSubmitForm} className="rounded-2xl border border-border bg-secondary/40 p-5">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-bold">{formMode === "add" ? "Add event" : "Edit event"}</h3>
+            <h3 className="font-display text-lg font-bold">{formMode === "add" ? "Add program" : "Edit program"}</h3>
             <button
               type="button"
               onClick={onCancelForm}
@@ -219,7 +219,7 @@ export function EventsSection({
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" /> Saving…
                 </>
               ) : (
-                "Save event"
+                "Save program"
               )}
             </PillButton>
             {formSuccess && (
@@ -238,9 +238,9 @@ export function EventsSection({
       ) : null}
 
       {isLoading ? (
-        <LoadingRow message="Loading events…" />
+        <LoadingRow message="Loading programs…" />
       ) : rows.length === 0 ? (
-        <EmptyState message="No events yet." />
+        <EmptyState message="No programs yet." />
       ) : (
         <TableShell>
           <thead>

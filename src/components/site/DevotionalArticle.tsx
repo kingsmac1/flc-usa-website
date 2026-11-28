@@ -72,7 +72,6 @@ export function DevotionalArticle({ date, showArchives = true }: { date: string;
                   {devotional.readingPlan}
                 </p>
               ) : null}
-              {devotional.author ? <p>Written by {devotional.author}</p> : null}
             </div>
           </article>
           <DevotionalCalendar value={date} />

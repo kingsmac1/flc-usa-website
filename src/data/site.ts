@@ -8,23 +8,14 @@ export const SITE = {
   phone: "+1 (463) 336-6108",
   email: "info@flcusa.org",
   socials: [
-    { label: "YouTube", href: "https://www.youtube.com/@fountainoflifechurchusa" },
-    { label: "Instagram", href: "https://www.instagram.com/flcusa_online" },
-    { label: "Facebook", href: "https://www.facebook.com/share/14UT7Tvna4U/" },
-    { label: "TikTok", href: "https://www.tiktok.com/@flcusa" },
-    { label: "X", href: "https://x.com/FLC_USA" },
+    { label: "YouTube", brand: "youtube", handle: "@fountainoflifechurchusa", href: "https://www.youtube.com/@fountainoflifechurchusa" },
+    { label: "Instagram", brand: "instagram", handle: "@flcusa_online", href: "https://www.instagram.com/flcusa_online" },
+    { label: "Facebook", brand: "facebook", handle: "Fountain of Life Church USA", href: "https://www.facebook.com/share/14UT7Tvna4U/" },
+    { label: "TikTok", brand: "tiktok", handle: "@flcusa", href: "https://www.tiktok.com/@flcusa" },
+    { label: "X", brand: "x", handle: "@FLC_USA", href: "https://x.com/FLC_USA" },
   ],
 } as const;
 
-/**
- * FIRST-TIME VISITOR FREE GIFT
- * Replace `url` with the public link to the PDF once it is ready
- * (Google Drive / Dropbox direct link, or /free-gift.pdf in `public/`).
- */
-export const FREE_GIFT = {
-  url: "https://flcusa.org/free-gift.pdf",
-  label: "Click here for a free gift from Apostle Chuks",
-} as const;
 
 /** Vision & mission — single source of truth. */
 export const VISION = {
@@ -44,7 +35,7 @@ export const NAV_LINKS = [
   { label: "Ministries", to: "/ministries" },
   { label: "Livestream", to: "/livestream" },
   { label: "Devotional", to: "/devotional" },
-  { label: "Events", to: "/events" },
+  { label: "Programs", to: "/programs" },
   {
     label: "Resources",
     to: "/teachings",
@@ -65,7 +56,7 @@ export const MOBILE_NAV_LINKS = [
   { label: "Ministries", to: "/ministries" },
   { label: "Livestream", to: "/livestream" },
   { label: "Devotional", to: "/devotional" },
-  { label: "Events", to: "/events" },
+  { label: "Programs", to: "/programs" },
   { label: "Teachings", to: "/teachings" },
   { label: "Books", to: "/books" },
   { label: "Blog", to: "/blog" },

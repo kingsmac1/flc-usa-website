@@ -1,6 +1,7 @@
 import { HandHeart, HeartHandshake, Sparkles } from "lucide-react";
 import { Reveal } from "./motion";
 import { PillLink } from "./ui";
+import { useContent } from "@/lib/content";
 
 type CtaKey = "salvation" | "prayer" | "give" | "visit";
 
@@ -44,6 +45,7 @@ const CTAS: Record<
 
 /** Reusable CTA band. Pass any combination of CTA keys. */
 export function CtaBand({ items = ["salvation", "prayer"] as CtaKey[], tone = "cream" as "cream" | "white" | "deep" }) {
+  const t = useContent();
   return (
     <section
       className={
@@ -70,18 +72,18 @@ export function CtaBand({ items = ["salvation", "prayer"] as CtaKey[], tone = "c
               >
                 <Icon className="size-7 text-accent" aria-hidden="true" />
                 <p className="mt-4 text-xs font-semibold tracking-wide uppercase text-accent">
-                  {cta.eyebrow}
+                  {t(`cta.${key}.eyebrow`)}
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold">{cta.title}</h2>
+                <h2 className="mt-2 font-display text-2xl font-bold">{t(`cta.${key}.title`)}</h2>
                 <p className={dark ? "mt-3 text-sm text-deep-foreground/75" : "mt-3 text-sm text-muted-foreground"}>
-                  {cta.body}
+                  {t(`cta.${key}.body`)}
                 </p>
                 <PillLink
                   to={cta.to}
                   variant={dark ? "accent" : "primary"}
                   className="mt-6 w-fit"
                 >
-                  {cta.action}
+                  {t(`cta.${key}.action`)}
                 </PillLink>
               </div>
             </Reveal>

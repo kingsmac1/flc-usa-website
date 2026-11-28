@@ -146,6 +146,9 @@ export function BooksSection({
                 placeholder="e.g. $14.99"
                 className={fieldClass}
               />
+              <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                Charged when someone buys from the church bookstore.
+              </span>
             </label>
             <label className="block text-sm font-semibold">
               Category
@@ -162,10 +165,11 @@ export function BooksSection({
               </select>
             </label>
             <label className="block text-sm font-semibold">
-              Buy link
+              Amazon link
               <input
                 required
                 type="url"
+                placeholder="https://www.amazon.com/…"
                 value={formValue.buyUrl}
                 onChange={(e) => onFormChange({ buyUrl: e.target.value })}
                 className={fieldClass}

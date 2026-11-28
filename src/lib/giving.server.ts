@@ -27,7 +27,7 @@ export async function createCheckout(
     return {
       configured: false,
       url: null,
-      message: `Giving is not connected yet. A ${input.frequency.toLowerCase()} gift of $${input.amount} to ${input.fund} would be sent to the payment provider here.`,
+      message: `Giving is not connected yet. A ${input.frequency.toLowerCase()} offering of $${input.amount} to ${input.fund} would be sent to the payment provider here.`,
     };
   }
 

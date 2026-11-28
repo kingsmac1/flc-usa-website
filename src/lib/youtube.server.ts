@@ -8,7 +8,7 @@ export type LiveStatus = {
 const OFFLINE: LiveStatus = {
   isLive: false,
   videoId: null,
-  title: "Sunday Celebration Service",
+  title: "Sunday Service",
   configured: false,
 };
 

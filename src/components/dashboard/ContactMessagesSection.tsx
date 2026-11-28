@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import { ConfirmButton, EmptyState } from "./Primitives";
+import { Badge, ConfirmButton, EmptyState } from "./Primitives";
 import { ErrorBanner, LoadingRow, TableShell, Td, Th } from "./Table";
 import { formatDateTime } from "./shared";
 import type { ContactMessageRow } from "./types";
@@ -23,6 +23,7 @@ export function ContactMessagesSection({ rows, isLoading, isError, error, onDele
         <tr className="border-b border-border">
           <Th>Name</Th>
           <Th>Email</Th>
+          <Th>Purpose</Th>
           <Th>Message</Th>
           <Th>Sent</Th>
           <Th align="right">Actions</Th>
@@ -33,6 +34,7 @@ export function ContactMessagesSection({ rows, isLoading, isError, error, onDele
           <tr key={r.id}>
             <Td><p className="font-semibold text-foreground">{r.name}</p></Td>
             <Td>{r.email}</Td>
+            <Td>{r.purpose ? <Badge>{r.purpose}</Badge> : "—"}</Td>
             <Td><p className="line-clamp-3 max-w-md text-foreground/90">{r.message}</p></Td>
             <Td>{formatDateTime(r.created_at)}</Td>
             <Td align="right">

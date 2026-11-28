@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { HeartHandshake } from "lucide-react";
 import { PillButton, Section, SectionHeading } from "@/components/site/ui";
-import { SITE } from "@/data/site";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { SuccessModal } from "@/components/site/SuccessModal";
 import { notifyFormSubmission } from "@/lib/forms";
+import { lines, useContent } from "@/lib/content";
+import { telHref, useSiteInfo } from "@/lib/siteInfo";
 
 const title = "Prayer Request | Fountain of Life Church USA";
 const description =
@@ -44,6 +45,7 @@ export const PRAYER_CATEGORIES = [
 ];
 
 export function PrayerRequestForm({ compact = false }: { compact?: boolean }) {
+  const site = useSiteInfo();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -139,7 +141,7 @@ export function PrayerRequestForm({ compact = false }: { compact?: boolean }) {
       <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
         {sent
           ? "Thank you — your request has been received and our intercessors will pray with you."
-          : `You can also email us directly at ${SITE.email}.`}
+          : `You can also email us directly at ${site.email}.`}
       </p>
       {error && (
         <p role="alert" className="mt-2 text-xs text-destructive">
@@ -158,14 +160,16 @@ export function PrayerRequestForm({ compact = false }: { compact?: boolean }) {
 }
 
 function PrayerRequestPage() {
+  const t = useContent();
+  const site = useSiteInfo();
   return (
     <>
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Prayer"
-          title="Let us pray with you"
-          intro="Share what you are believing God for. Our intercessory team prays over every request received."
+          eyebrow={t("prayer.hero.eyebrow")}
+          title={t("prayer.hero.title")}
+          intro={t("prayer.hero.intro")}
         />
       </Section>
 
@@ -175,18 +179,17 @@ function PrayerRequestPage() {
           <div className="grid gap-6">
             <div className="rounded-3xl border border-border bg-card p-7">
               <HeartHandshake className="size-6 text-primary" aria-hidden="true" />
-              <h2 className="mt-3 font-display text-lg font-bold">You are not alone</h2>
+              <h2 className="mt-3 font-display text-lg font-bold">{t("prayer.care.title")}</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Every request is treated with care and prayed over by our intercessors. If your need
-                is urgent, please call {SITE.phone}.
+                {t("prayer.care.body")} <a className="font-semibold text-primary" href={telHref(site.phone)}>{site.phone}</a>.
               </p>
             </div>
             <div className="rounded-3xl bg-deep p-7 text-deep-foreground">
-              <h2 className="font-display text-lg font-bold">Prayer meetings</h2>
+              <h2 className="font-display text-lg font-bold">{t("prayer.meetings.title")}</h2>
               <ul className="mt-3 space-y-2 text-sm text-deep-foreground/80">
-                <li>Tuesday Prayer Line — 6:00 AM (ET)</li>
-                <li>Wednesday Midweek Service — 7:00 PM (ET)</li>
-                <li>Night of Intercession — last Friday, 10:00 PM (ET)</li>
+                {lines(t("prayer.meetings.list")).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
           </div>

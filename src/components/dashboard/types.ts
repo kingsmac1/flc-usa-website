@@ -145,6 +145,8 @@ export type ContactMessageRow = {
   name: string;
   email: string;
   message: string;
+  /** Added in 03-november-2026-updates.sql; missing on older rows. */
+  purpose?: string | null;
   created_at: string;
 };
 
@@ -249,5 +251,17 @@ export type BlogPostRow = {
   category: string;
   image_url: string;
   body: string;
+  created_at: string;
+};
+
+export type MinistryJoinRequestRow = {
+  id: string;
+  kind: "unit" | "cell";
+  choice: string;
+  other_detail: string | null;
+  name: string;
+  email: string;
+  phone: string | null;
+  notes: string | null;
   created_at: string;
 };

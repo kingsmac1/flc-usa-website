@@ -13,16 +13,16 @@ type Props = {
 };
 
 export function EventInterestSection({ rows, isLoading, isError, error, onDelete }: Props) {
-  if (isLoading) return <LoadingRow message="Loading event interest…" />;
+  if (isLoading) return <LoadingRow message="Loading program interest…" />;
   if (isError) return <ErrorBanner message={error} />;
-  if (rows.length === 0) return <EmptyState message="No event interest submissions yet." />;
+  if (rows.length === 0) return <EmptyState message="No program interest submissions yet." />;
 
   return (
     <TableShell>
       <thead>
         <tr className="border-b border-border">
           <Th>Name</Th>
-          <Th>Event</Th>
+          <Th>Program</Th>
           <Th>Contact</Th>
           <Th>Guests</Th>
           <Th>Mode</Th>

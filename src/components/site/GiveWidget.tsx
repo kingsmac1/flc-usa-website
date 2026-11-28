@@ -2,20 +2,12 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { startGiving } from "@/lib/giving.functions";
+import { useGivingCategories } from "@/lib/givingCategories";
 import { cn } from "@/lib/utils";
 import { PillButton } from "./ui";
 
 const AMOUNTS = ["25", "50", "100", "250"];
 export const FREQUENCIES = ["One-time", "Weekly", "Monthly"] as const;
-export const FUNDS = [
-  "Tithe",
-  "Offering",
-  "Seed of Faith",
-  "Partnership",
-  "Mission & Outreaches",
-  "Projects",
-  "Others",
-];
 
 export type GiftIntent = {
   amount: number;
@@ -26,13 +18,17 @@ export type GiftIntent = {
 
 /**
  * Giving form. Posts to the `startGiving` server function which redirects to
- * Stripe Checkout once STRIPE_SECRET_KEY is set; until then it previews the gift.
+ * Stripe Checkout once STRIPE_SECRET_KEY is set; until then it previews the offering.
  */
 export function GiveWidget({ compact = false }: { compact?: boolean }) {
   const submit = useServerFn(startGiving);
   const [frequency, setFrequency] = useState<GiftIntent["frequency"]>("One-time");
   const [amount, setAmount] = useState("50");
-  const [fund, setFund] = useState(FUNDS[0]);
+  const categories = useGivingCategories();
+  const [chosenFund, setChosenFund] = useState("");
+  // Falls back to the first category until one is picked (or if the picked
+  // one was removed from the dashboard list).
+  const fund = categories.includes(chosenFund) ? chosenFund : (categories[0] ?? "Offering");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -57,7 +53,7 @@ export function GiveWidget({ compact = false }: { compact?: boolean }) {
       }
       setStatus(result.message);
     } catch {
-      setStatus("Something went wrong starting your gift. Please try again.");
+      setStatus("Something went wrong starting your offering. Please try again.");
     } finally {
       setPending(false);
     }
@@ -117,13 +113,13 @@ export function GiveWidget({ compact = false }: { compact?: boolean }) {
       </fieldset>
 
       <label className={cn("block text-sm font-semibold", compact ? "mt-5" : "mt-7")}>
-        Designation
+        Give towards
         <select
           value={fund}
-          onChange={(e) => setFund(e.target.value)}
+          onChange={(e) => setChosenFund(e.target.value)}
           className="mt-2 w-full rounded-2xl border border-border bg-secondary px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"
         >
-          {FUNDS.map((f) => (
+          {categories.map((f) => (
             <option key={f}>{f}</option>
           ))}
         </select>

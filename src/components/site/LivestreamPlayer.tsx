@@ -1,5 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { Play, Radio } from "lucide-react";
-import { PLACEHOLDER } from "@/data/site";
+import { useContent } from "@/lib/content";
 
 export type LivestreamPlayerProps = {
   /** Set by the YouTube live-status check. */
@@ -18,6 +19,7 @@ export function LivestreamPlayer({
 }: LivestreamPlayerProps) {
   // When the YouTube API gives us a real title, prefer it; otherwise mirror
   // the next event/service that the EventCountdown below is counting to.
+  const t = useContent();
   const displayTitle = title ?? service.title;
   const displayType = service.type;
   const target = service.target;
@@ -39,7 +41,7 @@ export function LivestreamPlayer({
         ) : (
           <div className="absolute inset-0">
             <img
-              src={PLACEHOLDER.worship}
+              src={t("livestream.offline.image")}
               alt="Congregation worshipping during a service"
               className="size-full object-cover opacity-35"
               loading="lazy"
@@ -56,15 +58,13 @@ export function LivestreamPlayer({
                 <p className="mx-auto mt-2 max-w-md text-sm text-deep-foreground/75" suppressHydrationWarning>
                   {offlineCopy(target)}
                 </p>
-                <a
-                  href="https://www.youtube.com/@fountainoflifechurchusa"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/teachings"
                   className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-foreground sm:mt-5"
                 >
                   <Play className="size-4" aria-hidden="true" />
-                  Watch past services
-                </a>
+                  Watch teachings
+                </Link>
               </div>
             </div>
           </div>

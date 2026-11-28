@@ -282,7 +282,7 @@ create table if not exists public.checkin_location_settings (
 -- coordinates for 2415 Directors Row, Indianapolis, IN 46241 via the
 -- dashboard's Check-in Location section once it's live.
 insert into public.checkin_location_settings (id, church_lat, church_lng, radius_meters)
-values (true, 4.982411, 7.971364, 150)
+values (true, 39.73212, -86.2628, 150)
 on conflict (id) do nothing;
 
 alter table public.checkin_location_settings enable row level security;

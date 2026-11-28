@@ -20,7 +20,7 @@ function audienceLabel(r: EmailCampaignRow): string {
       return `${emails.length} recipients`;
     }
     case "event_interest":
-      return r.event_title ? `Interested: ${r.event_title}` : "Event interest";
+      return r.event_title ? `Interested: ${r.event_title}` : "Program interest";
     case "newsletter":
       return "Newsletter subscribers";
   }
@@ -123,7 +123,7 @@ export function MessagingSection(props: Props) {
               <option value="present">Checked in</option>
               <option value="absent">Not checked in</option>
               <option value="individual">Specific email(s)</option>
-              <option value="event_interest">Event interest</option>
+              <option value="event_interest">Program interest</option>
               <option value="newsletter">Newsletter subscribers</option>
             </select>
           </label>
@@ -148,7 +148,7 @@ export function MessagingSection(props: Props) {
             Event
             {events.length === 0 ? (
               <p className="mt-1 rounded-2xl border border-border bg-card px-4 py-2.5 text-sm text-muted-foreground">
-                No event interest submissions yet — nothing to message.
+                No program interest submissions yet — nothing to message.
               </p>
             ) : (
               <select
@@ -157,7 +157,7 @@ export function MessagingSection(props: Props) {
                 onChange={(e) => setEventSlug(e.target.value)}
                 className="mt-1 w-full rounded-2xl border border-border bg-card px-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-accent"
               >
-                <option value="">Select an event…</option>
+                <option value="">Select a program…</option>
                 {events.map((ev) => (
                   <option key={ev.slug} value={ev.slug}>
                     {ev.title} ({ev.count} interested)

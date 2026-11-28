@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { HeartHandshake, Repeat, ShieldCheck } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { Repeat, ShieldCheck } from "lucide-react";
 import { GiveWidget } from "@/components/site/GiveWidget";
-import { PillLink, Section, SectionHeading } from "@/components/site/ui";
-import { SITE } from "@/data/site";
-import { GIVING_METHODS, GIVING_NOTE, GIVING_OPTIONS } from "@/data/giving";
+import { GivingMethods } from "@/components/site/GivingMethods";
+import { Section, SectionHeading } from "@/components/site/ui";
+import { useContent } from "@/lib/content";
+import { useSiteInfo } from "@/lib/siteInfo";
 
 const title = "Give | Fountain of Life Church USA";
 const description =
-  "Support the mission of Fountain of Life Church USA with a one-time or recurring gift toward ministry, outreach and missions.";
+  "Support the mission of Fountain of Life Church USA with a one-time or recurring offering toward ministry, outreach and missions.";
 
 export const Route = createFileRoute("/give")({
   head: () => ({
@@ -27,64 +28,66 @@ export const Route = createFileRoute("/give")({
 });
 
 function GivePage() {
+  const t = useContent();
+  const site = useSiteInfo();
   return (
     <>
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Give"
-          title="Partner with the mission"
-          intro="Every gift helps us reach our city, care for families and take the gospel further."
+          eyebrow={t("give.hero.eyebrow")}
+          title={t("give.hero.title")}
+          intro={t("give.hero.intro")}
         />
       </Section>
 
       <Section tone="cream">
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <GiveWidget />
+        <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_1fr]">
+          <div className="grid gap-4">
+            <GiveWidget />
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                { icon: Repeat, title: "Weekly or monthly", body: "Choose a recurring offering in the form and it repeats automatically." },
+                { icon: ShieldCheck, title: "Secure checkout", body: "Card details go straight to a certified payment provider, never to the church." },
+              ].map(({ icon: Icon, title: t, body }) => (
+                <li key={t} className="flex gap-3 rounded-2xl border border-border bg-card p-4">
+                  <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold">{t}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div className="grid gap-6">
-            {[
-              { icon: Repeat, title: "Recurring giving", body: "Set weekly or monthly gifts and manage them from your account." },
-              { icon: ShieldCheck, title: "Secure by design", body: "Card details are never stored by the church — payments are handled by a certified provider." },
-              { icon: HeartHandshake, title: "Other ways to give", body: `Give in person at ${SITE.address}, or contact ${SITE.email} for bank transfer details.` },
-            ].map(({ icon: Icon, title: t, body }) => (
-              <div key={t} className="rounded-3xl border border-border bg-card p-6">
-                <Icon className="size-6 text-primary" aria-hidden="true" />
-                <h2 className="mt-3 font-display text-lg font-bold">{t}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{body}</p>
-              </div>
-            ))}
-            <PillLink to="/contact" variant="outline">
-              Questions about giving?
-            </PillLink>
+          <div className="grid gap-4 lg:sticky lg:top-28">
+            <GivingMethods />
+            <p className="px-2 text-sm text-muted-foreground">
+              You can also give in person at {site.address}.{" "}
+              <Link to="/contact" className="font-semibold text-primary underline underline-offset-4">
+                Questions about giving?
+              </Link>
+            </p>
           </div>
         </div>
       </Section>
 
       <Section tone="white">
         <SectionHeading
-          eyebrow="Giving details"
-          title="Other ways to give"
-          intro="Use any of the options below — every gift goes directly into the work of the ministry."
+          eyebrow={t("give.details.eyebrow")}
+          title={t("give.details.title")}
+          intro={t("give.details.intro")}
         />
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {GIVING_OPTIONS.map((o) => (
-            <li key={o.title} className="rounded-3xl bg-deep p-6 text-deep-foreground">
-              <h3 className="font-display text-lg font-bold">{o.title}</h3>
-              <p className="mt-2 text-sm text-deep-foreground/75">{o.body}</p>
+          {[1, 2, 3, 4].map((n) => (
+            <li key={n} className="rounded-3xl bg-deep p-6 text-deep-foreground">
+              <h3 className="font-display text-lg font-bold">{t(`give.option.${n}.title`)}</h3>
+              <p className="mt-2 text-sm text-deep-foreground/75">{t(`give.option.${n}.body`)}</p>
             </li>
           ))}
         </ul>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {GIVING_METHODS.map((m) => (
-            <li key={m.name} className="rounded-3xl border border-border bg-card p-6">
-              <p className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">{m.name}</p>
-              <p className="mt-2 font-display text-lg font-bold break-words">{m.detail}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{m.note}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{GIVING_NOTE}</p>
+        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("give.note")}</p>
       </Section>
     </>
   );

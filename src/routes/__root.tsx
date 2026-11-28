@@ -13,7 +13,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AuthProvider } from "@/lib/auth";
+import { AuthProvider, useAuth } from "@/lib/auth";
+import { ContentProvider, fetchSiteContent } from "@/lib/content";
 import { Preloader } from "@/components/site/Preloader";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -80,6 +81,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Website content saved from the dashboard CMS; re-read on navigation so edits show up.
+  loader: () => fetchSiteContent(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -138,8 +141,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isDashboard = pathname === "/dashboard";
+  const contentOverrides = Route.useLoaderData();
 
   return (
+    <ContentProvider overrides={contentOverrides ?? {}}>
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Preloader />
@@ -149,7 +154,7 @@ function RootComponent() {
             "flex flex-col overflow-x-hidden " + (isDashboard ? "h-dvh overflow-hidden" : "min-h-dvh")
           }
         >
-          <SiteHeader />
+          <HeaderUnlessInDashboard isDashboard={isDashboard} />
           <main className={"flex-1 overflow-x-hidden" + (isDashboard ? " min-h-0 overflow-y-auto" : "")}>
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes.
                 On /dashboard, this flex-1 + min-h-0 sizes main to the remaining viewport height
@@ -163,5 +168,12 @@ function RootComponent() {
         </div>
       </AuthProvider>
     </QueryClientProvider>
+    </ContentProvider>
   );
+}
+/** Staff inside the dashboard get a full-screen app; everyone else sees the site header. */
+function HeaderUnlessInDashboard({ isDashboard }: { isDashboard: boolean }) {
+  const { user, isAdmin } = useAuth();
+  if (isDashboard && user && isAdmin) return null;
+  return <SiteHeader />;
 }

@@ -3,6 +3,7 @@ import { Section, SectionHeading } from "@/components/site/ui";
 import { getSeriesList } from "@/data/teachings";
 import { Reveal } from "@/components/site/motion";
 import { CtaBand } from "@/components/site/CtaBand";
+import { useContent } from "@/lib/content";
 
 const title = "Teachings Library | Fountain of Life Church USA";
 const description =
@@ -27,15 +28,16 @@ export const Route = createFileRoute("/teachings/")({
 });
 
 function TeachingsIndex() {
+  const t = useContent();
   const { seriesList } = Route.useLoaderData();
   return (
     <>
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Teachings"
-          title="Grow deeper in the Word"
-          intro="Each collection gathers messages, audio and written teaching around one theme."
+          eyebrow={t("teachings.hero.eyebrow")}
+          title={t("teachings.hero.title")}
+          intro={t("teachings.hero.intro")}
         />
       </Section>
 

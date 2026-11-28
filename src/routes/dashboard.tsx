@@ -1,12 +1,13 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Lock, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { AuthForm } from "@/components/site/AuthForm";
 import { PillButton, Section } from "@/components/site/ui";
 import { DashboardBody } from "@/components/dashboard/DashboardBody";
-import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
+import { DashboardSidebar, type DashboardUser } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopbar } from "@/components/dashboard/DashboardTopbar";
 import { DashboardMobileNav } from "@/components/dashboard/DashboardMobileNav";
 import {
@@ -120,30 +121,80 @@ export function DashboardPage() {
   // Any query currently fetching? Used to spin the refresh button.
   const isRefreshing = queryClient.isFetching() > 0;
 
-  const userName = (user.user_metadata?.["full_name"] as string | undefined) ?? user.email ?? "Signed in";
-  const userRole = isPastor ? "Pastor" : "Admin";
+  const dashboardUser = {
+    name: (user.user_metadata?.["full_name"] as string | undefined) ?? user.email ?? "Signed in",
+    role: isPastor ? "Pastor" : "Admin",
+    email: user.email ?? "",
+  };
 
   return (
-    <div className="flex h-full min-h-0 overflow-hidden bg-cream">
+    <DashboardShell
+      section={section}
+      isPastor={isPastor}
+      user={dashboardUser}
+      onSignOut={() => void signOut()}
+      isRefreshing={isRefreshing}
+      onRefresh={invalidateAll}
+    />
+  );
+}
+
+const COLLAPSED_KEY = "flc_dash_collapsed";
+
+/** Signed-in layout: floating sidebar (desktop) or dock + drawer (mobile), sticky header, content. */
+function DashboardShell({
+  section,
+  isPastor,
+  user,
+  onSignOut,
+  isRefreshing,
+  onRefresh,
+}: {
+  section: DashboardSection;
+  isPastor: boolean;
+  user: DashboardUser;
+  onSignOut: () => void;
+  isRefreshing: boolean;
+  onRefresh: () => void;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem(COLLAPSED_KEY) === "1");
+    } catch {
+      /* storage blocked — start expanded */
+    }
+  }, []);
+
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1");
+      } catch {
+        /* storage blocked — the toggle still works for this visit */
+      }
+      return !c;
+    });
+  };
+
+  return (
+    <div className="min-h-full bg-secondary text-foreground">
       <DashboardSidebar
         isPastor={isPastor}
-        signOut={() => void signOut()}
         activeSection={section}
+        collapsed={collapsed}
+        onToggleCollapsed={toggleCollapsed}
+        user={user}
+        onSignOut={onSignOut}
       />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
-        <DashboardTopbar
-          userName={userName}
-          userRole={userRole}
-          userEmail={user.email ?? ""}
-          isRefreshing={isRefreshing}
-          onRefresh={invalidateAll}
-          onSignOut={() => void signOut()}
-        />
-        <main className="min-w-0 flex-1 px-3 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-8 lg:px-8 lg:py-10">
+      <DashboardMobileNav isPastor={isPastor} activeSection={section} user={user} onSignOut={onSignOut} />
+      <div className={"min-w-0 transition-[padding] duration-[400ms] " + (collapsed ? "lg:pl-[108px]" : "lg:pl-[296px]")}>
+        <DashboardTopbar section={section} isRefreshing={isRefreshing} onRefresh={onRefresh} />
+        <main className="min-w-0 px-4 pb-32 pt-2 sm:px-6 lg:px-10 lg:pb-12">
           <DashboardBody section={section} />
         </main>
       </div>
-      <DashboardMobileNav isPastor={isPastor} activeSection={section} />
     </div>
   );
 }

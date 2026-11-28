@@ -9,6 +9,7 @@ import { AuthForm } from "@/components/site/AuthForm";
 import { PillButton, Section, SectionHeading } from "@/components/site/ui";
 import { SuccessModal } from "@/components/site/SuccessModal";
 import { notifyFormSubmission } from "@/lib/forms";
+import { useContent } from "@/lib/content";
 
 const title = "Check In | Fountain of Life Church USA";
 const description = "Check yourself in for service at Fountain of Life Church USA when you arrive.";
@@ -36,6 +37,7 @@ function formatTime(iso: string) {
 }
 
 function CheckInPage() {
+  const t = useContent();
   const { user, loading } = useAuth();
 
   return (
@@ -43,9 +45,9 @@ function CheckInPage() {
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Service Check-In"
-          title="Check In"
-          intro="Let us know you've arrived for service today."
+          eyebrow={t("checkin.hero.eyebrow")}
+          title={t("checkin.hero.title")}
+          intro={t("checkin.hero.intro")}
           animated
         />
       </Section>

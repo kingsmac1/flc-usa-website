@@ -1,177 +1,119 @@
-import {
-  AtSign,
-  BarChart3,
-  BookOpen,
-  CalendarCheck,
-  CalendarRange,
-  ChevronLeft,
-  ChevronRight,
-  Coins,
-  FileCode,
-  FileText,
-  GraduationCap,
-  HeartHandshake,
-  Home,
-  Inbox,
-  LocateFixed,
-  Mail,
-  MessageCircle,
-  Newspaper,
-  Rss,
-  Sparkles,
-  Ticket,
-  Users,
-  Video,
-  type LucideIcon,
-} from "lucide-react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { DASHBOARD_SECTIONS, type DashboardSection } from "./shared";
-
-type NavItem = {
-  label: string;
-  id: DashboardSection;
-  icon: LucideIcon;
-  /** Optional badge shown next to the label (e.g. "Pastor only"). */
-  hint?: string;
-};
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
+import logo from "@/assets/images/flcusa-logo.png";
+import { SITE } from "@/data/site";
+import { DOCK_ITEMS, SECTION_META } from "./nav";
+import { EASE, NavList, ProfileCard, SURFACE, type DashboardUser } from "./DashboardSidebar";
+import type { DashboardSection } from "./shared";
 
 /**
- * Label/icon metadata per section id — kept in step with
- * DashboardSidebar's NAV_META so the mobile bar and the desktop rail always
- * agree on labels/icons/pastor-only hints for every tab.
- */
-const NAV_META: Record<DashboardSection, { label: string; icon: LucideIcon; hint?: string }> = {
-  overview: { label: "Overview", icon: Home },
-  members: { label: "Members", icon: Users },
-  viewers: { label: "Viewers", icon: Video },
-  comments: { label: "Comments", icon: MessageCircle },
-  accounts: { label: "Accounts", icon: BarChart3 },
-  attendance: { label: "Attendance", icon: CalendarCheck },
-  reports: { label: "Reports", icon: FileText },
-  offerings: { label: "Offerings", icon: Coins, hint: "Pastor" },
-  messaging: { label: "Messaging", icon: Mail },
-  "email-templates": { label: "Email Templates", icon: FileCode },
-  "owner-email": { label: "Owner Email", icon: AtSign, hint: "Pastor" },
-  "checkin-location": { label: "Check-in Location", icon: LocateFixed, hint: "Pastor" },
-  contact: { label: "Contact", icon: Inbox },
-  prayer: { label: "Prayer Requests", icon: HeartHandshake },
-  "event-interest": { label: "Event Interest", icon: Ticket },
-  salvation: { label: "Salvation", icon: Sparkles },
-  newsletter: { label: "Newsletter", icon: Rss },
-  books: { label: "Books", icon: BookOpen },
-  events: { label: "Events", icon: CalendarRange },
-  teachings: { label: "Teachings", icon: GraduationCap },
-  blog: { label: "Blog", icon: Newspaper },
-};
-
-const NAV_ITEMS: NavItem[] = DASHBOARD_SECTIONS.map((id) => ({ id, ...NAV_META[id] }));
-
-/**
- * Bottom-of-screen icon tab bar shown on small viewports where the
- * DashboardSidebar is hidden. Scrolls horizontally, with left/right arrow
- * buttons that appear only when there's more to scroll to in that
- * direction — mirrors the same pattern DashboardSidebar uses vertically.
+ * Small screens: a floating dock with the four busiest sections, and a
+ * "More" drawer holding the full grouped menu.
  */
 export function DashboardMobileNav({
   isPastor,
   activeSection,
+  user,
+  onSignOut,
 }: {
   isPastor: boolean;
   activeSection: DashboardSection;
+  user: DashboardUser;
+  onSignOut: () => void;
 }) {
-  const visibleItems = NAV_ITEMS.filter((item) => !(item.hint === "Pastor" && !isPastor));
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const activeLinkRef = useRef<HTMLAnchorElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-
-  useEffect(() => {
-    const scrollElement = scrollRef.current;
-    if (!scrollElement) return;
-
-    const updateScrollState = () => {
-      setCanScrollLeft(scrollElement.scrollLeft > 0);
-      setCanScrollRight(
-        scrollElement.scrollLeft + scrollElement.clientWidth < scrollElement.scrollWidth - 1,
-      );
-    };
-
-    updateScrollState();
-    scrollElement.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState);
-    return () => {
-      scrollElement.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
-    };
-  }, [isPastor]);
-
-  useEffect(() => {
-    activeLinkRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "center",
-    });
-  }, [activeSection]);
-
-  const scrollByPage = (direction: -1 | 1) => {
-    scrollRef.current?.scrollBy({ left: direction * 180, behavior: "smooth" });
-  };
+  const [drawer, setDrawer] = useState(false);
+  const inDock = DOCK_ITEMS.includes(activeSection);
 
   return (
-    <nav
-      aria-label="Dashboard navigation"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-deep/95 pb-[env(safe-area-inset-bottom)] text-deep-foreground backdrop-blur lg:hidden"
-    >
-      <div className="relative px-8">
-        {canScrollLeft ? (
-          <button
-            type="button"
-            onClick={() => scrollByPage(-1)}
-            className="absolute left-0 top-0 z-10 grid h-full w-8 place-items-center bg-deep text-deep-foreground shadow-[4px_0_10px_rgba(0,0,0,0.2)]"
-            aria-label="Show earlier dashboard sections"
-            title="Show earlier dashboard sections"
-          >
-            <ChevronLeft className="size-5" aria-hidden="true" />
-          </button>
+    <>
+      <AnimatePresence>
+        {drawer ? (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDrawer(false)}
+              className="fixed inset-0 z-50 bg-deep/50 backdrop-blur-sm lg:hidden"
+            />
+            <motion.aside
+              initial={{ x: "-105%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-105%" }}
+              transition={{ duration: 0.4, ease: EASE }}
+              aria-label="Dashboard menu"
+              className={`fixed bottom-2 left-2 top-2 z-50 flex w-[18rem] max-w-[85vw] flex-col overflow-hidden rounded-[2rem] lg:hidden ${SURFACE}`}
+            >
+              <div className="flex items-center justify-between px-5 py-5">
+                <Link to="/" className="flex items-center gap-3" aria-label={`${SITE.name} website`}>
+                  <span className="grid size-10 place-items-center rounded-2xl bg-white/95 p-1">
+                    <img src={logo} alt="" className="size-full object-contain" />
+                  </span>
+                  <span className="font-display text-base font-bold">{SITE.short}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDrawer(false)}
+                  aria-label="Close menu"
+                  className="rounded-full p-1.5 text-deep-foreground/60 hover:bg-deep-foreground/10"
+                >
+                  <X className="size-[18px]" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="flex min-h-0 flex-1 flex-col">
+                <NavList
+                  isPastor={isPastor}
+                  activeSection={activeSection}
+                  compact={false}
+                  pillId="dash-pill-drawer"
+                  onNavigate={() => setDrawer(false)}
+                />
+              </div>
+              <ProfileCard user={user} compact={false} onSignOut={onSignOut} />
+            </motion.aside>
+          </>
         ) : null}
-        <div
-          ref={scrollRef}
-          className="scrollbar-none flex min-w-0 snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+      </AnimatePresence>
+
+      <nav
+        aria-label="Dashboard quick links"
+        className={`fixed bottom-4 left-4 right-4 z-40 flex items-center justify-around rounded-full px-2 py-2 shadow-2xl lg:hidden ${SURFACE}`}
+      >
+        {DOCK_ITEMS.map((id) => {
+          const meta = SECTION_META[id];
+          const Icon = meta.icon;
+          const on = activeSection === id;
+          return (
+            <Link
+              key={id}
+              to="/dashboard"
+              search={{ section: id }}
+              aria-label={meta.label}
+              aria-current={on ? "page" : undefined}
+              className={"relative flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[10px] " + (on ? "font-semibold text-deep" : "text-deep-foreground/65")}
+            >
+              {on ? (
+                <motion.span layoutId="dock-pill" className="absolute inset-0 rounded-full bg-cream" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+              ) : null}
+              <Icon className="relative size-[19px]" aria-hidden="true" />
+              <span className="relative">{meta.short ?? meta.label}</span>
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setDrawer(true)}
+          aria-label="More sections"
+          aria-expanded={drawer}
+          className={"relative flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[10px] " + (!inDock ? "font-semibold text-deep" : "text-deep-foreground/65")}
         >
-          {visibleItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <Link
-                key={item.id}
-                to="/dashboard"
-                search={{ section: item.id }}
-                className={
-                  "flex min-h-12 w-20 shrink-0 snap-center flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition-colors " +
-                  (isActive ? "text-accent" : "text-deep-foreground/70 hover:text-deep-foreground")
-                }
-                ref={isActive ? activeLinkRef : undefined}
-                aria-label={item.label}
-                aria-current={isActive ? "page" : undefined}
-              >
-                <item.icon className="size-5" aria-hidden="true" />
-                <span className="truncate">{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-        {canScrollRight ? (
-          <button
-            type="button"
-            onClick={() => scrollByPage(1)}
-            className="absolute right-0 top-0 z-10 grid h-full w-8 place-items-center bg-deep text-deep-foreground shadow-[-4px_0_10px_rgba(0,0,0,0.2)]"
-            aria-label="Show more dashboard sections"
-            title="Show more dashboard sections"
-          >
-            <ChevronRight className="size-5" aria-hidden="true" />
-          </button>
-        ) : null}
-      </div>
-    </nav>
+          {!inDock ? <span className="absolute inset-0 rounded-full bg-cream" /> : null}
+          <Menu className="relative size-[19px]" aria-hidden="true" />
+          <span className="relative">More</span>
+        </button>
+      </nav>
+    </>
   );
 }

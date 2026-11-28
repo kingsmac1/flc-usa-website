@@ -4,6 +4,7 @@ import { PillButton } from "@/components/site/ui";
 import { Badge, ConfirmButton, EmptyState, SearchInput } from "./Primitives";
 import { ErrorBanner, LoadingRow, TableShell, Td, Th } from "./Table";
 import { MINISTRY_OPTIONS, formatDate } from "./shared";
+import { ministryLabel } from "@/data/ministries";
 import { downloadCsv } from "./csv";
 import { MemberForm, type MemberFormValues } from "./MemberForm";
 import type { MemberRow } from "./types";
@@ -229,14 +230,14 @@ export function MembersSection({
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {r.ministry_interests!.map((m) => {
-                        const opt = MINISTRY_OPTIONS.find((o) => o.value === m);
+                        const label = ministryLabel(m);
                         return (
                           <span
                             key={m}
-                            title={opt?.label ?? m}
+                            title={label}
                             className="inline-flex items-center rounded-full border border-border bg-secondary px-2 py-0.5 text-xs"
                           >
-                            {opt?.label ?? m}
+                            {label}
                           </span>
                         );
                       })}

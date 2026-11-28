@@ -13,19 +13,15 @@
  */
 
 /**
- * The church's coordinates and check-in radius.
+ * The church's coordinates and check-in radius:
+ * 2415 Directors Row, Ste H, Indianapolis, IN 46241 (39°43'55.6"N 86°15'46.1"W).
  *
- * >>> REPLACE lat/lng BELOW WITH THE REAL VALUES <<<
- * Get them from Google Maps: right-click the exact spot on the map for
- * 2415 Director's Row, Indianapolis, IN 46241 -> click the coordinates
- * that appear at the top of the menu to copy them.
- *
- * Keep this in sync with the same values in the Postgres trigger
- * (checkin_schema.sql) — the two aren't automatically linked.
+ * Keep this in sync with checkin_location_settings in Supabase (editable
+ * from the dashboard's Check-in Location page) — the two aren't linked.
  */
 export const CHURCH_LOCATION = {
-  lat: 4.982411, // TEST VALUE (your current location) -- REPLACE with real church coords before launch
-  lng: 7.971364, // TEST VALUE (your current location) -- REPLACE with real church coords before launch
+  lat: 39.73212,
+  lng: -86.2628,
   radiusMeters: 150,
 };
 

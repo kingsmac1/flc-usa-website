@@ -35,6 +35,9 @@ import {
   type DashboardSection,
 } from "./shared";
 import { EMPTY_MEMBER_FORM, type MemberFormValues } from "./MemberForm";
+import { GivingCategoriesSection } from "./GivingCategoriesSection";
+import { JoinRequestsSection } from "./JoinRequestsSection";
+import { SiteContentSection } from "./SiteContentSection";
 import { EMPTY_BOOK_FORM, type BookFormValues } from "./BooksSection";
 import { EMPTY_EVENT_FORM, type EventFormValues } from "./EventsSection";
 import {
@@ -69,6 +72,10 @@ import {
   type TeachingItemRow,
   type BlogPostRow,
 } from "./types";
+
+/** Content panel: white, softly lifted off the page. */
+const PANEL =
+  "rounded-[1.75rem] bg-card p-4 shadow-[0_1px_0_rgba(20,35,80,0.04),0_14px_34px_-18px_rgba(20,35,80,0.28)] sm:p-6";
 
 const PASTOR_ONLY_SECTIONS: DashboardSection[] = ["offerings", "owner-email", "checkin-location"];
 
@@ -397,7 +404,8 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("contact_messages")
-        .select("id, name, email, message, created_at")
+        // "*" so the page keeps working before the purpose column exists.
+        .select("*")
         .order("created_at", { ascending: false })
         .limit(200);
       if (error) throw new Error(error.message);
@@ -750,7 +758,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
     if (msgAudience === "event_interest") {
       const event = interestedEvents.find((ev) => ev.slug === msgEventSlug);
       if (!event) {
-        setMsgError("Choose which event to message.");
+        setMsgError("Choose which program to message.");
         return;
       }
       eventSlug = event.slug;
@@ -1476,42 +1484,9 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       }
     : undefined;
 
-  const sectionCopy: Record<DashboardSection, { title: string; subtitle: string }> = {
-    overview: { title: "Overview", subtitle: "A quick view of your church family and recent activity." },
-    members: { title: "Members", subtitle: "Everyone who has filled in the membership form." },
-    viewers: { title: "Livestream viewers", subtitle: "Who's watching, and how often." },
-    comments: { title: "Comments", subtitle: "Moderate comments left across the site." },
-    accounts: { title: "Registered accounts", subtitle: "Everyone with a sign-in to the site." },
-    attendance: { title: "Attendance", subtitle: "Check people in for today's service." },
-    reports: { title: "Service reports", subtitle: "Uploaded reports and attendance breakdowns." },
-    messaging: { title: "Messaging", subtitle: "Email campaigns to members and visitors." },
-    "email-templates": { title: "Email Templates", subtitle: "The confirmation emails sent for every form on the site." },
-    "owner-email": { title: "Owner Email", subtitle: "Pastor-only — the church inbox that receives a copy of every submission." },
-    "checkin-location": { title: "Check-in Location", subtitle: "Pastor-only — the coordinates and radius used to validate GPS check-in." },
-    contact: { title: "Contact messages", subtitle: "Submissions from the site's Contact page." },
-    prayer: { title: "Prayer requests", subtitle: "Submissions from the Prayer Request page. Confidential requests are visible to pastor accounts only." },
-    "event-interest": { title: "Event interest", subtitle: "Who's registered interest in upcoming events." },
-    salvation: { title: "Salvation decisions", subtitle: "Submissions from the Prayer of Salvation page." },
-    newsletter: { title: "Newsletter subscribers", subtitle: "Everyone who's signed up via the footer form." },
-    offerings: { title: "Offerings", subtitle: "Pastor-only financial records." },
-    books: { title: "Books", subtitle: "Titles shown on the public Book Store page." },
-    events: { title: "Events", subtitle: "Conferences, prayer nights and gatherings shown on the Events page." },
-    teachings: { title: "Teachings", subtitle: "Sermon series and their video sessions shown on the Teachings page." },
-    blog: { title: "Blog", subtitle: "Articles shown on the public Blog page." },
-  };
-  const { title: sectionTitle, subtitle: sectionSubtitle } = sectionCopy[activeSection];
 
   return (
-    <div className="space-y-8">
-      {/* Page header — swaps with the active section so it still reads as
-          a proper page title, not just chrome around a fixed "Dashboard". */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-black sm:text-4xl">{sectionTitle}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{sectionSubtitle}</p>
-        </div>
-      </div>
-
+    <div className="space-y-6">
       {/* Only the active section is ever rendered — switching sections in
           the sidebar/mobile nav swaps this out, it never scrolls to it. */}
       {activeSection === "overview" ? (
@@ -1529,7 +1504,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "members" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <MembersSection
             rows={membersQuery.data ?? []}
             isLoading={membersQuery.isLoading}
@@ -1552,7 +1527,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "viewers" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <ViewersSection
             rows={viewersQuery.data ?? []}
             isLoading={viewersQuery.isLoading}
@@ -1563,7 +1538,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "comments" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <CommentsSection
             rows={commentsQuery.data ?? []}
             isLoading={commentsQuery.isLoading}
@@ -1575,7 +1550,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "accounts" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <AccountsSection
             rows={accountsQuery.data ?? []}
             isLoading={accountsQuery.isLoading}
@@ -1586,7 +1561,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "attendance" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <AttendanceSection
             date={attendanceDate}
             onDateChange={setAttendanceDate}
@@ -1605,7 +1580,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "reports" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <ServiceReportsSection
             rows={reportsQuery.data ?? []}
             isLoading={reportsQuery.isLoading}
@@ -1639,7 +1614,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "messaging" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <MessagingSection
             rows={campaignsQuery.data ?? []}
             isLoading={campaignsQuery.isLoading}
@@ -1674,7 +1649,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "email-templates" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <EmailTemplatesSection
             rows={emailTemplatesQuery.data ?? []}
             isLoading={emailTemplatesQuery.isLoading}
@@ -1687,7 +1662,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
 
       {/* Owner Email — pastor only, same gating pattern as Offerings. */}
       {activeSection === "owner-email" && isPastor ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <OwnerEmailSection
             row={emailSettingsQuery.data ?? null}
             isLoading={emailSettingsQuery.isLoading}
@@ -1700,7 +1675,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
 
       {/* Check-in Location — pastor only, same gating pattern as Offerings. */}
       {activeSection === "checkin-location" && isPastor ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <CheckinLocationSection
             row={checkinLocationQuery.data ?? null}
             isLoading={checkinLocationQuery.isLoading}
@@ -1711,8 +1686,26 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
         </div>
       ) : null}
 
+      {activeSection === "site-content" ? (
+        <div className={PANEL}>
+          <SiteContentSection />
+        </div>
+      ) : null}
+
+      {activeSection === "giving-categories" ? (
+        <div className={PANEL}>
+          <GivingCategoriesSection />
+        </div>
+      ) : null}
+
+      {activeSection === "join-requests" ? (
+        <div className={PANEL}>
+          <JoinRequestsSection />
+        </div>
+      ) : null}
+
       {activeSection === "contact" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <ContactMessagesSection
             rows={contactMessagesQuery.data ?? []}
             isLoading={contactMessagesQuery.isLoading}
@@ -1724,7 +1717,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "prayer" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <PrayerRequestsSection
             rows={prayerRequestsQuery.data ?? []}
             isLoading={prayerRequestsQuery.isLoading}
@@ -1736,7 +1729,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "event-interest" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <EventInterestSection
             rows={eventInterestQuery.data ?? []}
             isLoading={eventInterestQuery.isLoading}
@@ -1748,7 +1741,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "salvation" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <SalvationDecisionsSection
             rows={salvationDecisionsQuery.data ?? []}
             isLoading={salvationDecisionsQuery.isLoading}
@@ -1760,7 +1753,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "newsletter" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <NewsletterSection
             rows={newsletterSubscribersQuery.data ?? []}
             isLoading={newsletterSubscribersQuery.isLoading}
@@ -1776,7 +1769,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
           of the financial data behind it (activeSection also can't be
           "offerings" for them — see the fallback above). */}
       {activeSection === "offerings" && isPastor ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <OfferingsSection
             rows={offeringsQuery.data ?? []}
             isLoading={offeringsQuery.isLoading}
@@ -1805,7 +1798,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "books" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <BooksSection
             rows={booksQuery.data ?? []}
             isLoading={booksQuery.isLoading}
@@ -1829,7 +1822,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "events" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <EventsSection
             rows={eventsQuery.data ?? []}
             isLoading={eventsQuery.isLoading}
@@ -1853,7 +1846,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "teachings" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <TeachingsSection
             seriesRows={teachingsQuery.data ?? []}
             isLoading={teachingsQuery.isLoading}
@@ -1892,7 +1885,7 @@ export function DashboardBody({ section }: { section: DashboardSection }) {
       ) : null}
 
       {activeSection === "blog" ? (
-        <div className="rounded-3xl border border-border bg-card p-6">
+        <div className={PANEL}>
           <BlogSection
             rows={blogPostsQuery.data ?? []}
             isLoading={blogPostsQuery.isLoading}

@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PillButton, PillLink, Section, SectionHeading } from "@/components/site/ui";
-import { SITE } from "@/data/site";
+import { useContent } from "@/lib/content";
+import { telHref, useSiteInfo } from "@/lib/siteInfo";
+import { SocialFollow } from "@/components/site/SocialFollow";
 import { CtaBand } from "@/components/site/CtaBand";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { SuccessModal } from "@/components/site/SuccessModal";
@@ -29,10 +31,22 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+const PURPOSES = [
+  "General enquiry",
+  "Plan a visit",
+  "Prayer or counselling",
+  "Join a ministry unit or cell",
+  "Partnership or giving",
+  "Share a testimony",
+  "Other",
+];
+
 const fieldClass =
   "mt-2 w-full rounded-2xl border border-border bg-secondary px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
 
 function ContactPage() {
+  const t = useContent();
+  const site = useSiteInfo();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,13 +63,24 @@ function ContactPage() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
+    const purpose = String(data.get("purpose") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     setSubmitting(true);
-    const { error: supabaseError } = await supabase.from("contact_messages").insert({
+    let { error: supabaseError } = await supabase.from("contact_messages").insert({
       name,
       email,
+      purpose,
       message,
     });
+    // Before the `purpose` column is added (supabase/03-november-2026-updates.sql),
+    // keep the message rather than lose it: send it with the purpose folded in.
+    if (supabaseError?.code === "PGRST204") {
+      ({ error: supabaseError } = await supabase.from("contact_messages").insert({
+        name,
+        email,
+        message: `[${purpose}] ${message}`,
+      }));
+    }
     setSubmitting(false);
     if (supabaseError) {
       setError("Something went wrong sending your message. Please try again.");
@@ -66,6 +91,7 @@ function ContactPage() {
       fields: [
         { label: "Name", value: name },
         { label: "Email", value: email },
+        { label: "Purpose", value: purpose },
         { label: "Message", value: message },
       ],
       submitterEmail: email,
@@ -82,9 +108,9 @@ function ContactPage() {
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Contact"
-          title="We would love to hear from you"
-          intro="Send a message, request prayer, or plan your first visit with us in Indianapolis."
+          eyebrow={t("contact.hero.eyebrow")}
+          title={t("contact.hero.title")}
+          intro={t("contact.hero.intro")}
           animated
         />
       </Section>
@@ -95,7 +121,7 @@ function ContactPage() {
             className="rounded-3xl border border-border bg-card p-7"
             onSubmit={handleSubmit}
           >
-            <h2 className="font-display text-xl font-bold">Send a message</h2>
+            <h2 className="font-display text-xl font-bold">{t("contact.form.title")}</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-semibold">
                 Name
@@ -107,6 +133,14 @@ function ContactPage() {
               </label>
             </div>
             <label className="mt-5 block text-sm font-semibold">
+              Purpose
+              <select required name="purpose" defaultValue={PURPOSES[0]} className={fieldClass}>
+                {PURPOSES.map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+            <label className="mt-5 block text-sm font-semibold">
               Message
               <textarea required name="message" rows={6} className={fieldClass} />
             </label>
@@ -116,7 +150,7 @@ function ContactPage() {
             <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
               {sent
                 ? "Thanks! Your message has been received — our team will get back to you shortly."
-                : "We usually respond within two business days."}
+                : t("contact.form.note")}
             </p>
             {error && (
               <p role="alert" className="mt-2 text-xs text-destructive">
@@ -127,19 +161,19 @@ function ContactPage() {
 
           <div className="grid gap-6">
             <div className="rounded-3xl border border-border bg-card p-7">
-              <h2 className="font-display text-xl font-bold">Visit us</h2>
+              <h2 className="font-display text-xl font-bold">{t("contact.visit.title")}</h2>
               <ul className="mt-4 grid gap-3 text-sm text-muted-foreground">
                 <li className="flex gap-3">
                   <MapPin className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                  {SITE.address}
+                  {site.address}
                 </li>
                 <li className="flex gap-3">
                   <Phone className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <a href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>{SITE.phone}</a>
+                  <a href={telHref(site.phone)}>{site.phone}</a>
                 </li>
                 <li className="flex gap-3">
                   <Mail className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
                 </li>
               </ul>
               <PillLink to="/give" variant="outline" className="mt-6">
@@ -152,14 +186,18 @@ function ContactPage() {
                 title="Map showing the location of Fountain of Life Church USA"
                 loading="lazy"
                 className="h-64 w-full border-0"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-86.28%2C39.71%2C-86.22%2C39.75&layer=mapnik"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-86.2758%2C39.7251%2C-86.2498%2C39.7391&layer=mapnik&marker=39.73212%2C-86.2628"
               />
             </div>
           </div>
         </div>
       </Section>
 
-      <CtaBand items={["prayer", "give"]} tone="white" />
+      <Section tone="white">
+        <SocialFollow />
+      </Section>
+
+      <CtaBand items={["prayer", "give"]} tone="cream" />
 
       <SuccessModal
         open={showSuccess}

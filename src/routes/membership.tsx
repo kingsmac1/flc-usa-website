@@ -16,6 +16,8 @@ import { PillButton, Section, SectionHeading } from "@/components/site/ui";
 import { CtaBand } from "@/components/site/CtaBand";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { notifyFormSubmission } from "@/lib/forms";
+import { MINISTRY_UNITS, ministryLabel } from "@/data/ministries";
+import { useContent } from "@/lib/content";
 
 const title = "Become a Member | Fountain of Life Church USA";
 const description =
@@ -41,17 +43,10 @@ export const Route = createFileRoute("/membership")({
 const fieldClass =
   "mt-2 w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
 
-const MINISTRY_OPTIONS = [
-  { value: "ushers", label: "Ushering" },
-  { value: "choir", label: "Choir / Worship" },
-  { value: "media", label: "Media / Tech" },
-  { value: "children", label: "Children's Ministry" },
-  { value: "youth", label: "Youth" },
-  { value: "outreach", label: "Outreach" },
-  { value: "prayer_team", label: "Prayer Team" },
-  { value: "hospitality", label: "Hospitality" },
+const MINISTRY_OPTIONS: { value: string; label: string }[] = [
+  ...MINISTRY_UNITS.filter((u) => u.value !== "other"),
   { value: "none_yet", label: "None yet — exploring" },
-] as const;
+];
 
 type Step = {
   key: string;
@@ -68,6 +63,7 @@ const STEPS: Step[] = [
 ];
 
 function MembershipPage() {
+  const t = useContent();
   const [stepIndex, setStepIndex] = useState(0);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -214,7 +210,7 @@ function MembershipPage() {
         { label: "Preferred contact", value: preferredContact },
         { label: "Visitor status", value: visitorStatus },
         { label: "Baptized", value: baptized },
-        { label: "Ministry interests", value: [...ministryInterests].join(", ") },
+        { label: "Ministry interests", value: [...ministryInterests].map(ministryLabel).join(", ") },
         { label: "Notes", value: notes.trim() },
       ],
       submitterEmail: email.trim(),
@@ -258,9 +254,9 @@ function MembershipPage() {
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Membership"
-          title="Become a part of our family"
-          intro="We are glad you are here. Fill in the form below and a member of our team will be in touch."
+          eyebrow={t("membership.hero.eyebrow")}
+          title={t("membership.hero.title")}
+          intro={t("membership.hero.intro")}
           animated
         />
       </Section>

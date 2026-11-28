@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import logo from "@/assets/images/flcusa-logo.png";
-import { FREE_GIFT, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
+import { useContent } from "@/lib/content";
+import { telHref, useSiteInfo } from "@/lib/siteInfo";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { PillButton } from "./ui";
 import { SuccessModal } from "./SuccessModal";
@@ -11,10 +13,10 @@ const columns = [
   {
     title: "Ministries",
     links: [
-      { label: "Prayer & Intercession", to: "/ministries" as const },
-      { label: "Youth & Teens", to: "/ministries" as const },
-      { label: "Women of Life", to: "/ministries" as const },
-      { label: "Outreach", to: "/ministries" as const },
+      { label: "Join a ministry unit", to: "/ministries" as const, hash: "ministry-units" },
+      { label: "Join a cell", to: "/ministries" as const, hash: "cells" },
+      { label: "Prayer Request", to: "/prayer-request" as const },
+      { label: "Upcoming Programs", to: "/programs" as const },
     ],
   },
   {
@@ -39,16 +41,16 @@ const columns = [
     title: "Next Steps",
     links: [
       { label: "Prayer of Salvation", to: "/salvation" as const },
-      { label: "Prayer Request", to: "/prayer-request" as const },
       { label: "Become a Member", to: "/membership" as const },
       { label: "Check In", to: "/checkin" as const },
-      { label: "Upcoming Events", to: "/events" as const },
       { label: "Blog", to: "/blog" as const },
     ],
   },
 ];
 
 export function SiteFooter() {
+  const t = useContent();
+  const site = useSiteInfo();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "already" | "error">("idle");
   const [showSuccess, setShowSuccess] = useState(false);
 
@@ -87,7 +89,7 @@ export function SiteFooter() {
             <img src={logo} alt={`${SITE.short} logo`} className="size-12 object-contain" />
             <span className="font-display text-lg font-black">Fountain of Life Church USA</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm text-deep-foreground/75">{SITE.tagline}</p>
+          <p className="mt-4 max-w-sm text-sm text-deep-foreground/75">{site.tagline}</p>
 
           <form
             className="mt-6 max-w-sm"
@@ -95,7 +97,7 @@ export function SiteFooter() {
             aria-label="Newsletter signup"
           >
             <label htmlFor="footer-newsletter" className="text-sm font-semibold">
-              Stay inspired — join our newsletter
+              {t("footer.newsletter")}
             </label>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
               <input
@@ -118,16 +120,15 @@ export function SiteFooter() {
           </form>
 
           <p className="mt-6 max-w-sm text-sm text-deep-foreground/80">
-            Are you visiting us for the first time?{" "}
+            {t("footer.gift.text")}{" "}
             <a
-              href={FREE_GIFT.url}
+              href={t("footer.gift.url")}
               target="_blank"
               rel="noreferrer"
               className="font-semibold text-accent underline underline-offset-4"
             >
-              Kindly click here for a free gift
-            </a>{" "}
-            from Apostle Chuks.
+              {t("footer.gift.link")}
+            </a>
           </p>
         </div>
 
@@ -138,7 +139,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2 text-sm text-deep-foreground/80">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="hover:text-accent">
+                    <Link to={l.to} {...("hash" in l ? { hash: l.hash } : {})} className="hover:text-accent">
                       {l.label}
                     </Link>
                   </li>
@@ -149,16 +150,16 @@ export function SiteFooter() {
           <div>
             <h2 className="font-display text-sm font-bold tracking-wide uppercase text-accent">Contact</h2>
             <address className="mt-4 space-y-2 text-sm text-deep-foreground/80 not-italic">
-              <p>{SITE.address}</p>
+              <p>{site.address}</p>
               <p>
-                <a className="hover:text-accent" href={`tel:${SITE.phone}`}>{SITE.phone}</a>
+                <a className="hover:text-accent" href={telHref(site.phone)}>{site.phone}</a>
               </p>
               <p>
-                <a className="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a className="hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </address>
             <ul className="mt-4 flex flex-wrap gap-3 text-sm text-deep-foreground/80">
-              {SITE.socials.map((s) => (
+              {site.socials.map((s) => (
                 <li key={s.label}>
                   <a className="hover:text-accent" href={s.href} target="_blank" rel="noreferrer">
                     {s.label}
@@ -173,7 +174,7 @@ export function SiteFooter() {
       <div className="border-t border-deep-foreground/15">
         <div className="container-flc flex flex-col gap-2 py-5 text-xs text-deep-foreground/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Fountain of Life Church USA. All rights reserved.{" "}<span className="whitespace-nowrap">· Website by <a href="https://emkaydigitals.com" target="_blank" rel="noopener" className="underline-offset-2 hover:underline">Emkay Digitals</a></span></p>
-          <p>Indianapolis, Indiana · Sundays 10:00 AM</p>
+          <p>{site.serviceTimes}</p>
         </div>
       </div>
 

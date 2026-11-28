@@ -9,6 +9,8 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { CommentFeed } from "@/components/site/CommentFeed";
 import { EventCountdown } from "@/components/site/EventCountdown";
 import { GiveWidget } from "@/components/site/GiveWidget";
+import { GivingMethods } from "@/components/site/GivingMethods";
+import { useContent } from "@/lib/content";
 import { LivestreamPlayer } from "@/components/site/LivestreamPlayer";
 import { Section, SectionHeading } from "@/components/site/ui";
 import { getLiveStatus } from "@/lib/youtube.functions";
@@ -37,6 +39,7 @@ export const Route = createFileRoute("/livestream")({
 });
 
 function LivestreamPage() {
+  const t = useContent();
   const { events } = Route.useLoaderData();
   const service = nextUpcomingService(events);
   const fetchStatus = useServerFn(getLiveStatus);
@@ -65,9 +68,9 @@ function LivestreamPage() {
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Livestream"
-          title="Worship with us from anywhere"
-          intro="Our services stream every Sunday at 10:00 AM and Wednesday at 7:00 PM (ET)."
+          eyebrow={t("livestream.hero.eyebrow")}
+          title={t("livestream.hero.title")}
+          intro={t("livestream.hero.intro")}
         />
       </Section>
 
@@ -86,7 +89,10 @@ function LivestreamPage() {
         </div>
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
           <CommentFeed contentType="livestream" contentId="general" />
-          <GiveWidget compact />
+          <div className="grid h-fit gap-6">
+            <GiveWidget compact />
+            <GivingMethods compact />
+          </div>
         </div>
       </Section>
 

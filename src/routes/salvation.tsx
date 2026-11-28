@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpen, Sparkles } from "lucide-react";
 import { PillButton, PillLink, Section, SectionHeading } from "@/components/site/ui";
-import { SITE } from "@/data/site";
+import { paragraphs, useContent } from "@/lib/content";
+import { useSiteInfo } from "@/lib/siteInfo";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { SuccessModal } from "@/components/site/SuccessModal";
 import { notifyFormSubmission } from "@/lib/forms";
@@ -33,6 +34,8 @@ const fieldClass =
   "mt-2 w-full rounded-2xl border border-border bg-secondary px-4 py-3 text-sm focus-visible:outline-2 focus-visible:outline-accent";
 
 function SalvationPage() {
+  const t = useContent();
+  const site = useSiteInfo();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,9 +91,9 @@ function SalvationPage() {
       <Section tone="deep">
         <SectionHeading
           tone="light"
-          eyebrow="Salvation"
-          title="The most important decision you will ever make"
-          intro="Jesus loves you and gave His life for you. Today you can receive Him and begin a brand new life."
+          eyebrow={t("salvation.hero.eyebrow")}
+          title={t("salvation.hero.title")}
+          intro={t("salvation.hero.intro")}
         />
       </Section>
 
@@ -98,29 +101,18 @@ function SalvationPage() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <article className="rounded-3xl border border-border bg-card p-8">
             <Sparkles className="size-6 text-accent" aria-hidden="true" />
-            <h2 className="mt-4 font-display text-2xl font-bold">Say this prayer out loud</h2>
+            <h2 className="mt-4 font-display text-2xl font-bold">{t("salvation.prayer.title")}</h2>
             <blockquote className="mt-5 rounded-3xl bg-secondary p-6 text-base leading-relaxed">
-              <p>
-                Lord Jesus, I come to You today just as I am. I believe You are the Son of God, that
-                You died for my sins and that God raised You from the dead. I confess my sins and I
-                turn away from them. Forgive me and wash me clean by Your blood.
-              </p>
-              <p className="mt-4">
-                I receive You today as my Lord and my Saviour. Come into my heart, fill me with Your
-                Holy Spirit and teach me to live for You. From this day forward, I belong to You.
-                Thank You for saving me. In Jesus' name, amen.
-              </p>
+              {paragraphs(t("salvation.prayer.text")).map((p, i) => (
+                <p key={p.slice(0, 24)} className={i > 0 ? "mt-4" : undefined}>
+                  {p}
+                </p>
+              ))}
             </blockquote>
             <div className="mt-6 space-y-3 text-sm text-muted-foreground">
-              <p>
-                If you prayed that prayer sincerely, the Bible says you are now a child of God (John
-                1:12) and a new creation in Christ (2 Corinthians 5:17). Heaven is celebrating over
-                you today.
-              </p>
-              <p>
-                Your next steps: begin reading the Bible daily, talk to God in prayer, and join a
-                Bible-believing church family. We would love to be that family for you.
-              </p>
+              {paragraphs(t("salvation.after")).map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <PillLink to="/devotional" variant="outline">
@@ -136,9 +128,9 @@ function SalvationPage() {
             onSubmit={handleSubmit}
             aria-label="Salvation decision form"
           >
-            <h2 className="font-display text-xl font-bold">I prayed this prayer</h2>
+            <h2 className="font-display text-xl font-bold">{t("salvation.form.title")}</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Fill this in so we can send you resources and walk with you from here.
+              {t("salvation.form.intro")}
             </p>
             <label className="mt-5 block text-sm font-semibold">
               Full name
@@ -170,7 +162,7 @@ function SalvationPage() {
             <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
               {sent
                 ? "Welcome to the family! Someone from our team will reach out to you shortly."
-                : `Questions? Email ${SITE.email}.`}
+                : `Questions? Email ${site.email}.`}
             </p>
             {error && (
               <p role="alert" className="mt-2 text-xs text-destructive">

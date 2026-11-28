@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 import { useState } from "react";
 import { Section, SectionHeading } from "@/components/site/ui";
+import { useContent } from "@/lib/content";
 import {
   ARCHIVE_YEARS,
   devotionalsForMonth,
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
  * devotional page.
  */
 export function DevotionalArchives({ activeDate }: { activeDate: string }) {
+  const t = useContent();
   const currentYear = new Date().getFullYear();
   const defaultYear = ARCHIVE_YEARS.includes(currentYear as (typeof ARCHIVE_YEARS)[number])
     ? currentYear
@@ -48,9 +50,9 @@ export function DevotionalArchives({ activeDate }: { activeDate: string }) {
     <>
       <Section tone="white">
         <SectionHeading
-          eyebrow="Daily archive"
-          title="Every devotional, day by day"
-          intro="Choose a year and month, then tap any day to read that devotional."
+          eyebrow={t("devotional.daily.eyebrow")}
+          title={t("devotional.daily.title")}
+          intro={t("devotional.daily.intro")}
         />
 
         <div className="mt-6 max-w-xs">
@@ -123,9 +125,9 @@ export function DevotionalArchives({ activeDate }: { activeDate: string }) {
 
       <Section tone="cream">
         <SectionHeading
-          eyebrow="Monthly archives"
-          title="Download the devotional PDFs"
-          intro="Choose a year to see every month's devotional available for download."
+          eyebrow={t("devotional.monthly.eyebrow")}
+          title={t("devotional.monthly.title")}
+          intro={t("devotional.monthly.intro")}
         />
 
         <div className="mt-6 max-w-xs">

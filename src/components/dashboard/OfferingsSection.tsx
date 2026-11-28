@@ -4,6 +4,7 @@ import { Badge, EmptyState } from "./Primitives";
 import { ErrorBanner, LoadingRow, TableShell, Td, Th } from "./Table";
 import { OFFERING_CATEGORIES, formatDate } from "./shared";
 import type { OfferingRow } from "./types";
+import { useGivingCategories } from "@/lib/givingCategories";
 
 type Props = {
   rows: OfferingRow[];
@@ -36,6 +37,9 @@ const fmt = (n: number) =>
   n.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 
 export function OfferingsSection(props: Props) {
+  // The giving form's categories (editable under Giving Categories), plus the
+  // older ledger-only ones so existing records keep a matching option.
+  const categories = [...new Set([...useGivingCategories(), ...OFFERING_CATEGORIES])];
   const {
     rows, isLoading, isError, error,
     todayTotal, rangeTotal,
@@ -91,7 +95,7 @@ export function OfferingsSection(props: Props) {
               className="mt-1 w-full rounded-2xl border border-border bg-card px-4 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-accent"
             >
               <option value="">Select…</option>
-              {OFFERING_CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
