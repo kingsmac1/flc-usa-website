@@ -123,7 +123,7 @@ export function DevotionalArchives({ activeDate }: { activeDate: string }) {
         </ul>
       </Section>
 
-      <Section tone="cream">
+      <Section tone="cream" id="monthly-archives">
         <SectionHeading
           eyebrow={t("devotional.monthly.eyebrow")}
           title={t("devotional.monthly.title")}

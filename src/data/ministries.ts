@@ -33,7 +33,7 @@ export function ministryLabel(value: string) {
 }
 
 export const CELLS = [
-  { value: "she_awake", label: "She Awake", group: "Women", body: "Women growing together in the Word, prayer and sisterhood." },
+  { value: "she_awake", label: "She Awakes", group: "Women", body: "Women growing together in the Word, prayer and sisterhood." },
   { value: "men", label: "Men's Cell", group: "Men", body: "Men building strong faith, strong homes and accountability." },
   { value: "youth_teens", label: "Youth & Teens", group: "Ages 13–25", body: "Young people discovering purpose and friendship in Christ." },
   { value: "other", label: "Another cell", group: "Tell us more", body: "Looking for something else, or a cell near you? Let us know." },
