@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarClock } from "lucide-react";
 import { PillLink } from "./ui";
+import { CHURCH_TZ } from "@/data/events";
 
 export type EventCountdownProps = {
   /** Target datetime for the upcoming service. */
@@ -90,7 +91,7 @@ export function EventCountdown({ target, title, type }: EventCountdownProps) {
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{title}</h2>
           <p className="mt-3 max-w-md text-sm text-deep-foreground/75" suppressHydrationWarning>
             {mounted
-              ? `${target.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} at ${target.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })} — `
+              ? `${target.toLocaleDateString("en-US", { timeZone: CHURCH_TZ, weekday: "long", month: "long", day: "numeric" })} at ${target.toLocaleTimeString("en-US", { timeZone: CHURCH_TZ, hour: "numeric", minute: "2-digit", timeZoneName: "short" })} — `
               : "Every Sunday at 10:00 AM — "}
             join us in person in Indianapolis or online from anywhere.
           </p>

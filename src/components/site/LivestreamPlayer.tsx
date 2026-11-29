@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Play, Radio } from "lucide-react";
 import { useContent } from "@/lib/content";
+import { CHURCH_TZ } from "@/data/events";
 
 export type LivestreamPlayerProps = {
   /** Set by the YouTube live-status check. */
@@ -87,20 +88,25 @@ export function LivestreamPlayer({
 
 /** Format a service start like "Sunday, 10:00 AM" or "Wed, Sep 3 · 7:00 PM". */
 function formatStartLabel(target: Date) {
-  return `${target.toLocaleDateString(undefined, {
+  return `${target.toLocaleDateString("en-US", {
+    timeZone: CHURCH_TZ,
     weekday: "long",
-  })}, ${target.toLocaleTimeString(undefined, {
+  })}, ${target.toLocaleTimeString("en-US", {
+    timeZone: CHURCH_TZ,
     hour: "numeric",
     minute: "2-digit",
+    timeZoneName: "short",
   })}`;
 }
 
 /** Copy shown while offline. Reflects whichever event is next, not just Sunday. */
 function offlineCopy(target: Date) {
-  const dayWord = target.toLocaleDateString(undefined, { weekday: "long" });
-  const time = target.toLocaleTimeString(undefined, {
+  const dayWord = target.toLocaleDateString("en-US", { timeZone: CHURCH_TZ, weekday: "long" });
+  const time = target.toLocaleTimeString("en-US", {
+    timeZone: CHURCH_TZ,
     hour: "numeric",
     minute: "2-digit",
+    timeZoneName: "short",
   });
   return `Our next broadcast begins ${dayWord} at ${time}. The live YouTube player appears here automatically when the stream starts.`;
 }

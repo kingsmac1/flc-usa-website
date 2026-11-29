@@ -70,25 +70,64 @@ export function eventEndsAt(event: Pick<ChurchEvent, "start" | "end">): Date {
   return new Date(event.end ?? event.start);
 }
 
+/** The church's timezone — every service time on the site is shown in it, wherever the visitor is. */
+export const CHURCH_TZ = "America/Indiana/Indianapolis";
+
+/** "Sun, December 13, 2026 at 10:00 AM EST", in church time. */
 export function formatEventDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleString("en-US", {
+    timeZone: CHURCH_TZ,
     weekday: "short",
     month: "long",
     day: "numeric",
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZoneName: "short",
   });
 }
 
-/** Next Sunday at the given hour (falls back to following Sunday if today is Sunday). */
+/** Church-time date parts for an instant. */
+function churchParts(d: Date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: CHURCH_TZ,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    weekday: "short",
+    hourCycle: "h23",
+  }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return {
+    year: Number(get("year")),
+    month: Number(get("month")),
+    day: Number(get("day")),
+    hour: Number(get("hour")),
+    minute: Number(get("minute")),
+    second: Number(get("second")),
+    weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")),
+  };
+}
+
+/** The instant that is `hour`:00 on the given church-time calendar date. */
+function churchTime(year: number, month: number, day: number, hour: number) {
+  const guess = Date.UTC(year, month - 1, day, hour);
+  const p = churchParts(new Date(guess));
+  const offset = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - guess;
+  return new Date(guess - offset);
+}
+
+/** Next Sunday at the given church-time hour (the following Sunday if today is Sunday). */
 function nextSundayAt(hour: number) {
-  const d = new Date();
-  d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
-  d.setHours(hour, 0, 0, 0);
-  return d;
+  const today = churchParts(new Date());
+  const daysAhead = (7 - today.weekday) % 7 || 7;
+  const base = new Date(Date.UTC(today.year, today.month - 1, today.day + daysAhead));
+  return churchTime(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), hour);
 }
 
 /**
