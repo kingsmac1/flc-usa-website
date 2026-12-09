@@ -36,7 +36,7 @@ values
   ((select id from public.cms_teachings where slug = 'special-church-services-and-events'), 'Lessons from Deborah | Mother’s Day Message by Evang. Josephine Akuma and Sister Blessing Azubuike', 'Evangelist Josephine Akuma', '2026-05-11', '52 min', 'https://www.youtube.com/watch?v=9CXLRKA03u0', 7);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('the-word-of-god', 'The Word of God', 'Teachings from the Word of God series.', 'https://i.ytimg.com/vi/dTHNkKbWjS0/hqdefault.jpg');
+values ('the-word-of-god', 'The Word of God', 'Teachings from The Word of God series.', 'https://i.ytimg.com/vi/dTHNkKbWjS0/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -97,7 +97,7 @@ values
   ((select id from public.cms_teachings where slug = 'spiritual-formation'), 'Onward Formation | Growing Forward in Christ', 'Apostle Chuks Akuma', '2026-07-07', '52 min', 'https://www.youtube.com/watch?v=grUpTiIChbQ', 3);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('the-holy-spirit', 'The Holy Spirit', 'Teachings from the Holy Spirit series.', 'https://i.ytimg.com/vi/ssdYH7NcEoA/hqdefault.jpg');
+values ('the-holy-spirit', 'The Holy Spirit', 'Teachings from The Holy Spirit series.', 'https://i.ytimg.com/vi/ssdYH7NcEoA/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
