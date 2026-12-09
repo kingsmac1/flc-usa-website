@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { BookOpen, Sparkles } from "lucide-react";
+import { BookOpen, Download, Sparkles } from "lucide-react";
 import { PillButton, PillLink, Section, SectionHeading } from "@/components/site/ui";
 import { paragraphs, useContent } from "@/lib/content";
 import { useSiteInfo } from "@/lib/siteInfo";
@@ -115,6 +115,14 @@ function SalvationPage() {
               ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/uploads/New-Life-in-Christ.pdf"
+                download
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-foreground hover:brightness-95"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Get your free book: New Life in Christ
+              </a>
               <PillLink to="/devotional" variant="outline">
                 <BookOpen className="size-4" aria-hidden="true" />
                 Start with today's devotional

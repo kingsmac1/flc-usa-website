@@ -100,7 +100,7 @@ export const CONTENT_PAGES: ContentPage[] = [
           f("footer.newsletter", "Newsletter heading", "text", "Stay inspired — join our newsletter"),
           f("footer.gift.text", "First-time visitor line", "text", "Are you visiting us for the first time?"),
           f("footer.gift.link", "Free gift link text", "text", "Kindly click here for a free gift from Apostle Chuks."),
-          f("footer.gift.url", "Free gift link (PDF)", "url", "https://flcusa.org/free-gift.pdf"),
+          f("footer.gift.url", "Free gift link (PDF)", "url", "https://flcusa.org/uploads/New-Life-in-Christ.pdf"),
         ],
       },
     ],
