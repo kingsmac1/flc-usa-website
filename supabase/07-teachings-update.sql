@@ -75,7 +75,7 @@ values
   ((select id from public.cms_teachings where slug = 'purpose-calling-and-fulfillment'), 'Goal Setting Part 2 | Aligning Vision, Discipline, and Purpose for the New Year', 'Apostle Chuks Akuma', '2026-01-09', '57 min', 'https://www.youtube.com/watch?v=_X3bVELXI2k', 5);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('kingdom-life', 'Kingdom Life', 'Teachings from our Kingdom Life series.', 'https://i.ytimg.com/vi/w3H4W6Xf65Y/hqdefault.jpg');
+values ('kingdom-life', 'Kingdom Life', 'Teachings from the Kingdom Life series.', 'https://i.ytimg.com/vi/w3H4W6Xf65Y/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -87,7 +87,7 @@ values
   ((select id from public.cms_teachings where slug = 'kingdom-life'), 'The Secret Place | Dwelling Under the Shadow of the Almighty', 'Apostle Chuks Akuma', '2026-03-23', '68 min', 'https://www.youtube.com/watch?v=WFIeeW6cRJk', 5);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('spiritual-formation', 'Spiritual Formation', 'Teachings from our Spiritual Formation series.', 'https://i.ytimg.com/vi/LTzozvk7yHk/hqdefault.jpg');
+values ('spiritual-formation', 'Spiritual Formation', 'Teachings from the Spiritual Formation series.', 'https://i.ytimg.com/vi/LTzozvk7yHk/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -107,7 +107,7 @@ values
   ((select id from public.cms_teachings where slug = 'the-holy-spirit'), 'The Impact of the Holy Spirit on the Human Body | Understanding His Work in Us', 'Apostle Chuks Akuma', '2026-09-01', '82 min', 'https://www.youtube.com/watch?v=qjnIP0pea0o', 3);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('prayer', 'Prayer', 'Teachings from our Prayer series.', 'https://i.ytimg.com/vi/HnZkrlLcFpk/hqdefault.jpg');
+values ('prayer', 'Prayer', 'Teachings from the Prayer series.', 'https://i.ytimg.com/vi/HnZkrlLcFpk/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
