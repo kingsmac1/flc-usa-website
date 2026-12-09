@@ -9,7 +9,7 @@ delete from public.cms_teaching_items;
 delete from public.cms_teachings;
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('faith-and-christian-living', 'Faith and Christian Living', 'Teachings from the Faith and Christian Living playlist on our YouTube channel.', 'https://i.ytimg.com/vi/X99cigMClOg/hqdefault.jpg');
+values ('faith-and-christian-living', 'Faith and Christian Living', 'Teachings and services from the Faith and Christian Living playlist.', 'https://i.ytimg.com/vi/X99cigMClOg/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -22,7 +22,7 @@ values
   ((select id from public.cms_teachings where slug = 'faith-and-christian-living'), 'Fighting the Good Fight of Faith | Standing Firm in the Face of Adversity', 'Apostle Chuks Akuma', '2025-11-04', '70 min', 'https://www.youtube.com/watch?v=3-pjpo1zZ_c', 6);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('special-church-services-and-events', 'Special Church Services & Events', 'Teachings from the Special Church Services & Events playlist on our YouTube channel.', 'https://i.ytimg.com/vi/ixpE7eaQvXo/hqdefault.jpg');
+values ('special-church-services-and-events', 'Special Church Services & Events', 'Teachings and services from the Special Church Services & Events playlist.', 'https://i.ytimg.com/vi/ixpE7eaQvXo/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -36,7 +36,7 @@ values
   ((select id from public.cms_teachings where slug = 'special-church-services-and-events'), 'Lessons from Deborah | Mother’s Day Message by Evang. Josephine Akuma and Sister Blessing Azubuike', 'Evangelist Josephine Akuma', '2026-05-11', '52 min', 'https://www.youtube.com/watch?v=9CXLRKA03u0', 7);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('the-word-of-god', 'The Word of God | FLCUSA Sermon Series', 'Teachings from the The Word of God | FLCUSA Sermon Series playlist on our YouTube channel.', 'https://i.ytimg.com/vi/dTHNkKbWjS0/hqdefault.jpg');
+values ('the-word-of-god', 'The Word of God', 'Teachings from the Word of God series.', 'https://i.ytimg.com/vi/dTHNkKbWjS0/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -47,7 +47,7 @@ values
   ((select id from public.cms_teachings where slug = 'the-word-of-god'), 'Let Peace Lead | Making Decisions Through God''s Word', 'Apostle Chuks Akuma', '2026-08-11', '32 min', 'https://www.youtube.com/watch?v=JgsZ0J7eUlM', 4);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('healing-miracles-and-the-power-of-god', 'Healing, Miracles, & the Power of God', 'Teachings from the Healing, Miracles, & the Power of God playlist on our YouTube channel.', 'https://i.ytimg.com/vi/4zUqFiB2x7w/hqdefault.jpg');
+values ('healing-miracles-and-the-power-of-god', 'Healing, Miracles, & the Power of God', 'Teachings and services from the Healing, Miracles, & the Power of God playlist.', 'https://i.ytimg.com/vi/4zUqFiB2x7w/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -55,7 +55,7 @@ values
   ((select id from public.cms_teachings where slug = 'healing-miracles-and-the-power-of-god'), 'Loose Him and Let Him Go | A Healing and Miracle Service', 'Apostle Chuks Akuma', '2026-06-15', '64 min', 'https://www.youtube.com/watch?v=0BYmJdT2E80', 1);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('soul-winning-and-evangelism', 'Soul Winning & Evangelism', 'Teachings from the Soul Winning & Evangelism playlist on our YouTube channel.', 'https://i.ytimg.com/vi/B4rOmE0flA0/hqdefault.jpg');
+values ('soul-winning-and-evangelism', 'Soul Winning & Evangelism', 'Teachings and services from the Soul Winning & Evangelism playlist.', 'https://i.ytimg.com/vi/B4rOmE0flA0/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -63,7 +63,7 @@ values
   ((select id from public.cms_teachings where slug = 'soul-winning-and-evangelism'), 'Soul Winning | The Heart of the Great Commission', 'Apostle Chuks Akuma', '2026-08-24', '35 min', 'https://www.youtube.com/watch?v=gde3-S40ISA', 1);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('purpose-calling-and-fulfillment', 'Purpose, Calling & Fulfillment', 'Teachings from the Purpose, Calling & Fulfillment playlist on our YouTube channel.', 'https://i.ytimg.com/vi/kKzqvRWc6Gk/hqdefault.jpg');
+values ('purpose-calling-and-fulfillment', 'Purpose, Calling & Fulfillment', 'Teachings and services from the Purpose, Calling & Fulfillment playlist.', 'https://i.ytimg.com/vi/kKzqvRWc6Gk/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -75,7 +75,7 @@ values
   ((select id from public.cms_teachings where slug = 'purpose-calling-and-fulfillment'), 'Goal Setting Part 2 | Aligning Vision, Discipline, and Purpose for the New Year', 'Apostle Chuks Akuma', '2026-01-09', '57 min', 'https://www.youtube.com/watch?v=_X3bVELXI2k', 5);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('kingdom-life', 'Kingdom Life | FLCUSA Sermon Series', 'Teachings from the Kingdom Life | FLCUSA Sermon Series playlist on our YouTube channel.', 'https://i.ytimg.com/vi/w3H4W6Xf65Y/hqdefault.jpg');
+values ('kingdom-life', 'Kingdom Life', 'Teachings from our Kingdom Life series.', 'https://i.ytimg.com/vi/w3H4W6Xf65Y/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -87,7 +87,7 @@ values
   ((select id from public.cms_teachings where slug = 'kingdom-life'), 'The Secret Place | Dwelling Under the Shadow of the Almighty', 'Apostle Chuks Akuma', '2026-03-23', '68 min', 'https://www.youtube.com/watch?v=WFIeeW6cRJk', 5);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('spiritual-formation', 'Spiritual Formation | FLCUSA Sermon Series', 'Teachings from the Spiritual Formation | FLCUSA Sermon Series playlist on our YouTube channel.', 'https://i.ytimg.com/vi/LTzozvk7yHk/hqdefault.jpg');
+values ('spiritual-formation', 'Spiritual Formation', 'Teachings from our Spiritual Formation series.', 'https://i.ytimg.com/vi/LTzozvk7yHk/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -97,7 +97,7 @@ values
   ((select id from public.cms_teachings where slug = 'spiritual-formation'), 'Onward Formation | Growing Forward in Christ', 'Apostle Chuks Akuma', '2026-07-07', '52 min', 'https://www.youtube.com/watch?v=grUpTiIChbQ', 3);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('the-holy-spirit', 'The Holy Spirit | FLCUSA Sermon Series', 'Teachings from the The Holy Spirit | FLCUSA Sermon Series playlist on our YouTube channel.', 'https://i.ytimg.com/vi/ssdYH7NcEoA/hqdefault.jpg');
+values ('the-holy-spirit', 'The Holy Spirit', 'Teachings from the Holy Spirit series.', 'https://i.ytimg.com/vi/ssdYH7NcEoA/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
@@ -107,7 +107,7 @@ values
   ((select id from public.cms_teachings where slug = 'the-holy-spirit'), 'The Impact of the Holy Spirit on the Human Body | Understanding His Work in Us', 'Apostle Chuks Akuma', '2026-09-01', '82 min', 'https://www.youtube.com/watch?v=qjnIP0pea0o', 3);
 
 insert into public.cms_teachings (slug, title, summary, image_url)
-values ('prayer', 'Prayer | FLCUSA Sermon Series', 'Teachings from the Prayer | FLCUSA Sermon Series playlist on our YouTube channel.', 'https://i.ytimg.com/vi/HnZkrlLcFpk/hqdefault.jpg');
+values ('prayer', 'Prayer', 'Teachings from our Prayer series.', 'https://i.ytimg.com/vi/HnZkrlLcFpk/hqdefault.jpg');
 
 insert into public.cms_teaching_items (series_id, title, speaker, date, duration, youtube, sort_order)
 values
