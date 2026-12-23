@@ -19,6 +19,7 @@ import { Route as GiveRouteImport } from './routes/give'
 import { Route as LivestreamRouteImport } from './routes/livestream'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as MinistriesRouteImport } from './routes/ministries'
+import { Route as PartnershipRouteImport } from './routes/partnership'
 import { Route as PrayerRequestRouteImport } from './routes/prayer-request'
 import { Route as SalvationRouteImport } from './routes/salvation'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -80,6 +81,11 @@ const MembershipRoute = MembershipRouteImport.update({
 const MinistriesRoute = MinistriesRouteImport.update({
   id: '/ministries',
   path: '/ministries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnershipRoute = PartnershipRouteImport.update({
+  id: '/partnership',
+  path: '/partnership',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrayerRequestRoute = PrayerRequestRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/livestream': typeof LivestreamRoute
   '/membership': typeof MembershipRoute
   '/ministries': typeof MinistriesRoute
+  '/partnership': typeof PartnershipRoute
   '/prayer-request': typeof PrayerRequestRoute
   '/salvation': typeof SalvationRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/livestream': typeof LivestreamRoute
   '/membership': typeof MembershipRoute
   '/ministries': typeof MinistriesRoute
+  '/partnership': typeof PartnershipRoute
   '/prayer-request': typeof PrayerRequestRoute
   '/salvation': typeof SalvationRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/livestream': typeof LivestreamRoute
   '/membership': typeof MembershipRoute
   '/ministries': typeof MinistriesRoute
+  '/partnership': typeof PartnershipRoute
   '/prayer-request': typeof PrayerRequestRoute
   '/salvation': typeof SalvationRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/livestream'
     | '/membership'
     | '/ministries'
+    | '/partnership'
     | '/prayer-request'
     | '/salvation'
     | '/blog/$slug'
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/livestream'
     | '/membership'
     | '/ministries'
+    | '/partnership'
     | '/prayer-request'
     | '/salvation'
     | '/blog/$slug'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/livestream'
     | '/membership'
     | '/ministries'
+    | '/partnership'
     | '/prayer-request'
     | '/salvation'
     | '/blog/$slug'
@@ -302,6 +314,7 @@ export interface RootRouteChildren {
   LivestreamRoute: typeof LivestreamRoute
   MembershipRoute: typeof MembershipRoute
   MinistriesRoute: typeof MinistriesRoute
+  PartnershipRoute: typeof PartnershipRoute
   PrayerRequestRoute: typeof PrayerRequestRoute
   SalvationRoute: typeof SalvationRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -386,6 +399,13 @@ declare module '@tanstack/react-router' {
       path: '/ministries'
       fullPath: '/ministries'
       preLoaderRoute: typeof MinistriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partnership': {
+      id: '/partnership'
+      path: '/partnership'
+      fullPath: '/partnership'
+      preLoaderRoute: typeof PartnershipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prayer-request': {
@@ -486,6 +506,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivestreamRoute: LivestreamRoute,
   MembershipRoute: MembershipRoute,
   MinistriesRoute: MinistriesRoute,
+  PartnershipRoute: PartnershipRoute,
   PrayerRequestRoute: PrayerRequestRoute,
   SalvationRoute: SalvationRoute,
   BlogSlugRoute: BlogSlugRoute,

@@ -33,6 +33,7 @@ const columns = [
     links: [
       { label: "About Us", to: "/about" as const },
       { label: "Give", to: "/give" as const },
+      { label: "Partnership", to: "/partnership" as const },
       { label: "Contact", to: "/contact" as const },
       { label: "Plan a Visit", to: "/contact" as const },
     ],

@@ -14,6 +14,7 @@ export const startGiving = createServerFn({ method: "POST" })
         fund: z.string().min(1),
         email: z.string().email().optional(),
         origin: z.string().url(),
+        returnPath: z.enum(["/give", "/partnership"]).optional(),
       })
       .parse(data),
   )
