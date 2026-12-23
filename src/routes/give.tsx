@@ -63,6 +63,15 @@ function GivePage() {
 
           <div className="grid gap-4 lg:sticky lg:top-28">
             <GivingMethods />
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <p className="text-sm font-semibold">Want to give every month?</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Become a ministry partner with a monthly package from $25.
+              </p>
+              <Link to="/partnership" className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">
+                See partnership packages
+              </Link>
+            </div>
             <p className="px-2 text-sm text-muted-foreground">
               You can also give in person at {site.address}.{" "}
               <Link to="/contact" className="font-semibold text-primary underline underline-offset-4">

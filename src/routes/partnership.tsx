@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { HandHeart, Loader2, Repeat, ShieldCheck } from "lucide-react";
 import { PillButton, Section, SectionHeading } from "@/components/site/ui";
@@ -153,6 +153,14 @@ function PartnershipPage() {
 
         <p aria-live="polite" className="mt-5 min-h-5 text-sm text-muted-foreground">
           {status}
+        </p>
+
+        <p className="mt-6 text-sm text-muted-foreground">
+          Prefer a one-time gift, tithe or offering?{" "}
+          <Link to="/give" className="font-semibold text-primary underline underline-offset-4">
+            Go to the Give page
+          </Link>
+          .
         </p>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">

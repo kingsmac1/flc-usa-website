@@ -45,7 +45,14 @@ export const NAV_LINKS = [
       { label: "Blog", to: "/blog", description: "Articles and church news" },
     ],
   },
-  { label: "Give", to: "/give" },
+  {
+    label: "Give",
+    to: "/give",
+    children: [
+      { label: "Give", to: "/give", description: "Tithes, offerings and one-time gifts" },
+      { label: "Partnership", to: "/partnership", description: "Monthly partnership packages" },
+    ],
+  },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -64,6 +71,7 @@ export const MOBILE_NAV_LINKS = [
   { label: "Salvation", to: "/salvation" },
   { label: "Become a Member", to: "/membership" },
   { label: "Give", to: "/give" },
+  { label: "Partnership", to: "/partnership" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
